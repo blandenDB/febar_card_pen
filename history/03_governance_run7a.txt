@@ -1,0 +1,116 @@
+# Evidence 03: Unity Catalog governance for c360_bank.cards
+# Captured 2026-12-08T14:16Z (run 7)
+
+## Policy functions
+routine_name           has_body  comment                                                                                                                                               
+---------------------  --------  ------------------------------------------------------------------------------------------------------------------------------------------------------
+cards_current_persona  true      Persona of the calling principal from cards_entitlements; NULL if not entitled                                                                        
+cards_is_analyst       true      TRUE for data owners and D&A analysts (used by the model and fairness views)                                                                          
+cards_mask_identifier  true      Column mask for address and SSN tokens: data owners see the value; everyone else sees ***MASKED***                                                    
+cards_region_filter    true      Row filter: data owners and D&A analysts see all rows; the campaign team sees its assigned regions; the CDO and anyone else see no customer-level rows
+
+## Column masks
+table_name                   column_name      mask_name                            
+---------------------------  ---------------  -------------------------------------
+silver_customer_identifiers  address_token    c360_bank.cards.cards_mask_identifier
+silver_customer_identifiers  ssn_last4_token  c360_bank.cards.cards_mask_identifier
+
+## Row filters
+table_name                   filter_name                          target_columns 
+---------------------------  -----------------------------------  ---------------
+gold_target_explanations     c360_bank.cards.cards_region_filter  campaign_region
+gold_target_scores           c360_bank.cards.cards_region_filter  campaign_region
+silver_customer_identifiers  c360_bank.cards.cards_region_filter  campaign_region
+target_reviews               c360_bank.cards.cards_region_filter  campaign_region
+
+## Column tags (PII and protected attributes)
+table_name                   column_name          tag_name                   tag_value     
+---------------------------  -------------------  -------------------------  --------------
+gold_features                age_at_solicitation  cards_protected_attribute  age           
+gold_features                gender               cards_protected_attribute  gender        
+gold_features                generation           cards_protected_attribute  age           
+gold_features                marital_status       cards_protected_attribute  marital_status
+gold_next_campaign_features  age_at_solicitation  cards_protected_attribute  age           
+gold_next_campaign_features  gender               cards_protected_attribute  gender        
+gold_next_campaign_features  generation           cards_protected_attribute  age           
+gold_next_campaign_features  marital_status       cards_protected_attribute  marital_status
+silver_customer_identifiers  address_token        pii                        address       
+silver_customer_identifiers  ssn_last4_token      pii                        ssn           
+silver_customers             age                  cards_protected_attribute  age           
+silver_customers             date_of_birth        cards_protected_attribute  age           
+silver_customers             gender               cards_protected_attribute  gender        
+silver_customers             generation           cards_protected_attribute  age           
+silver_customers             marital_status       cards_protected_attribute  marital_status
+
+## Table tags
+table_name                   tag_name             tag_value              
+---------------------------  -------------------  -----------------------
+cards_entitlements           cards_sensitivity    access_control         
+gold_fairness_monitor        cards_sensitivity    fairness_monitor       
+gold_target_scores           cards_sensitivity    targeting_output       
+serving_campaign_roster      cards_sensitivity    access_control         
+serving_target_list          cards_sensitivity    serving_copy_owner_only
+silver_customer_identifiers  data_classification  pii                    
+
+## Fair lending: columns of the model input view (no age, generation, marital status, gender, date of birth)
+ordinal_position  column_name              data_type
+----------------  -----------------------  ---------
+0                 solicitation_id          STRING   
+1                 customer_id              STRING   
+2                 offer_code               STRING   
+3                 card_product             STRING   
+4                 sent_date                DATE     
+5                 sent_month               DATE     
+6                 campaign_month           INT      
+7                 campaign_year            INT      
+8                 drive                    INT      
+9                 prior_offers             INT      
+10                prior_same_tier_offers   INT      
+11                qualified                BOOLEAN  
+12                accepted                 BOOLEAN  
+13                city                     STRING   
+14                state                    STRING   
+15                zip_code                 STRING   
+16                campaign_region          STRING   
+17                market_type              STRING   
+18                geo_designation          STRING   
+19                low_cost_market          BOOLEAN  
+20                urban_suburban           BOOLEAN  
+21                mass_affluent            BOOLEAN  
+22                annual_income            LONG     
+23                income_band              STRING   
+24                credit_score             INT      
+25                credit_tier              STRING   
+26                monthly_household_pmt    DECIMAL  
+27                own_rent_home            STRING   
+28                employment_status        STRING   
+29                residence_year           INT      
+30                years_at_residence       INT      
+31                tenure_years             DECIMAL  
+32                preferred_channel        STRING   
+33                channel                  STRING   
+34                n_accounts               LONG     
+35                has_savings              BOOLEAN  
+36                has_money_market         BOOLEAN  
+37                avg6_total_balance       DECIMAL  
+38                neg_net_flow_run_prior   INT      
+39                checking_net_flow_prior  DECIMAL  
+40                food_at_home_3m_change   DOUBLE   
+41                gasoline_3m_change       DOUBLE   
+42                cpi_all_items_yoy        DOUBLE   
+43                used_vehicles_yoy        DOUBLE   
+44                new_vehicles_yoy         DOUBLE   
+45                gasoline_usd_per_gallon  DOUBLE   
+46                cpi_interpolated         BOOLEAN  
+47                house_price_yoy          DOUBLE   
+
+## Protected columns present in the model view (expected 0)
+protected_columns
+-----------------
+0                
+
+## Entitlements (data owner identity redacted by the evidence collector)
+persona     regions
+----------  -------
+data_owner  NULL   
+

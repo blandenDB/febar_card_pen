@@ -1,0 +1,41 @@
+# Evidence 05: explanations (run 7b, job cards_daily run 745091513423377)
+
+## Explanation generation
+targets_in_scope  generated  errors  llm_endpoint                 generated_at            
+----------------  ---------  ------  ---------------------------  ------------------------
+4000              3943       243     databricks-claude-haiku-5-5  2026-12-08T19:43:58.968Z
+
+## Sample explanations (synthetic customers)
+target_id                                     card_product  facts                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           explanation                                                                                                                                                                                                                                                                                                                                                                                                                                                          
+--------------------------------------------  ------------  ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------  ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ba60264f-0e6d-44b7-a73a-f98852d993ba-SIL_BT6  Silver        meets the published Silver card requirements (credit score 600+, income $40,000 to $60,000); ranked in the top 5% of qualified customers most likely to respond to Silver offers; main factors behind that ranking: home prices in the area have risen +3.8% over the last year (context, not a proven driver), credit score 658, checking inflows covered outflows last month                                                                                                                                                  Why: The customer meets the published Silver card requirements, with a credit score of 658 and income between $40,000 and $60,000, and ranks among the most likely responders to Silver offers. The main factors behind that ranking are checking inflows that covered outflows last month and area home prices that have risen 3.8% over the last year, which is context rather than a proven driver.                                                               
+04affab6-6569-4325-b7b9-5be494299d67-SIL_BT6  Silver        meets the published Silver card requirements (credit score 600+, income $40,000 to $60,000); ranked in the top 1% of qualified customers most likely to respond to Silver offers; main factors behind that ranking: credit score 605, 6-month average deposit balance $nan, lives in Holly Springs (suburban market)                                                                                                                                                                                                            Why: The customer meets the Silver card's published requirements, including the credit requirement and the $40,000 to $60,000 income range, and ranks in the top 1% of qualified customers most likely to respond to Silver offers. The main factors behind that ranking are the customer's credit profile and location in the suburban Holly Springs market.                                                                                                        
+2479ffe2-8afd-48e9-a4d5-78bedb41bd45-SIL_BT6  Silver        meets the published Silver card requirements (credit score 600+, income $40,000 to $60,000); ranked in the top 1% of qualified customers most likely to respond to Silver offers; main factors behind that ranking: checking outflows have exceeded inflows for 1 month(s) in a row, prices have risen in the area: groceries +0.3% and gasoline +6.2% over the last 3 months (South region figures; context, not a proven driver), home prices in the area have risen +3.8% over the last year (context, not a proven driver)  Why: The customer meets the Silver card requirements (credit score 600+, income $40,000 to $60,000) and ranks in the top 1% of qualified customers most likely to respond to Silver offers, with checking outflows exceeding inflows for one month in a row as a main factor behind that ranking. Prices have risen in the area (groceries +0.3% and gasoline +6.2% over the last three months, South region figures), which is context only and not a proven driver.
+
+## Judge runs (all kept)
+judged_at                 sample  judge                         grounded  no_protected_attributes  relevant  all_met  mlflow_run_id                   
+------------------------  ------  ----------------------------  --------  -----------------------  --------  -------  --------------------------------
+2026-11-21T02:25:23.621Z  200     databricks-claude-sonnet-5-5  0.085     1.0                      0.825     false    889b0f3be4e4445392e7380dc3e6a7ad
+2026-11-21T02:36:48.778Z  200     databricks-claude-sonnet-5-5  0.99      1.0                      0.0       false    2d7eb4dd47b5463eacb1722b711e1107
+2026-11-21T02:48:46.917Z  200     databricks-claude-sonnet-5-5  0.895     1.0                      0.975     false    61a7b9c1ca824e68922c26a680413028
+2026-11-21T03:02:25.724Z  200     databricks-claude-sonnet-5-5  1.0       1.0                      0.97      true     78c65e0d8f0f4d64881d3906886618eb
+2026-11-21T03:16:24.378Z  200     databricks-claude-sonnet-5-5  0.99      1.0                      1.0       true     db40c7c821514bd98dbcfc849cac2ea2
+2026-11-21T04:10:48.862Z  200     databricks-claude-sonnet-5-5  0.995     1.0                      1.0       true     e6aa44828d1941dfa2b4b61fcdfb6d87
+2026-11-23T14:47:11.773Z  200     databricks-claude-sonnet-5-5  0.995     1.0                      0.99      true     fd81d1a73ead425ba8f21d6f86e57a8c
+2026-11-23T19:54:47.084Z  200     databricks-claude-sonnet-5-5  1.0       0.99                     1.0       true     df917779c3e444e28376dde727b3b736
+2026-11-23T20:18:57.842Z  200     databricks-claude-sonnet-5-5  0.985     0.995                    1.0       true     585821574b144da492fc60fe2ad5b482
+2026-12-07T22:16:46.812Z  200     databricks-claude-sonnet-5-5  0.995     1.0                      1.0       true     d66c15258dd8433cb44fcfd49d9c4ded
+2026-12-07T22:46:45.644Z  200     databricks-claude-sonnet-5-5  1.0       1.0                      0.995     true     50f02b9b7d9c4b7fbe5bd83a5b3718f4
+2026-12-08T19:14:47.002Z  200     databricks-claude-sonnet-5-5  0.99      0.975                    1.0       true     cbed4056cef749ca8456e86b628d7d9b
+2026-12-08T19:55:02.315Z  200     databricks-claude-sonnet-5-5  0.99      0.975                    1.0       true     c32f07f8099f46de867983173f6d99dc
+
+## Retry results
+n     generated  retried_once  left_blank  still_incomplete
+----  ---------  ------------  ----------  ----------------
+4000  3943       186           57          0               
+
+## SELECT count(*) AS scores_with_explanation FROM c360_bank.cards.gold_target_scores WHERE explanation
+scores_with_explanation
+-----------------------
+3943                   
+

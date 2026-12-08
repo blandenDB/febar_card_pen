@@ -1,0 +1,39 @@
+# Evidence 05: explanations (run 7, job cards_daily run 620574022737457)
+
+## Explanation generation
+targets_in_scope  generated  errors  llm_endpoint                 generated_at            
+----------------  ---------  ------  ---------------------------  ------------------------
+4000              3994       61      databricks-claude-haiku-5-5  2026-12-07T22:35:49.957Z
+
+## Sample explanations (synthetic customers)
+target_id                                     card_product  facts                                                                                                                                                                                                                                                                                                                                                              explanation                                                                                                                                                                                                                                                                                                                                               
+--------------------------------------------  ------------  -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------  ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+535bd9bf-61d5-4c73-b00f-489069155553-CB_ALL3  Cashback      meets the published Cashback card requirements (credit score 600+, income $50,000+); ranked in the top 1% of qualified customers most likely to respond to Cashback offers; main factors behind that ranking: lives in Apex (suburban market), checking outflows have exceeded inflows for 2 month(s) in a row, owns the home, 2 year(s) at the address            Why: The customer meets the published Cashback card requirements and ranks in the top 1% of qualified customers most likely to respond to Cashback offers. The main factors behind that ranking are living in Apex (a suburban market), owning the home, having 2 years at the address, and having checking outflows exceed inflows for 2 months in a row.
+2075c370-1c21-4258-aa6d-3f570894a338-CB_ALL3  Cashback      meets the published Cashback card requirements (credit score 600+, income $50,000+); ranked in the top 1% of qualified customers most likely to respond to Cashback offers; main factors behind that ranking: lives in Holly Springs (suburban market), checking outflows have exceeded inflows for 3 month(s) in a row, owns the home, 5 year(s) at the address   Why: The customer meets the published Cashback card requirements and ranks in the top 1% of qualified customers most likely to respond to Cashback offers, driven by factors including living in the Holly Springs suburban market, checking outflows exceeding inflows for 3 months in a row, owning the home, and 5 years at the address.               
+5d69b61f-c186-4d9c-84a1-740941f60de2-CB_ALL3  Cashback      meets the published Cashback card requirements (credit score 600+, income $50,000+); ranked in the top 1% of qualified customers most likely to respond to Cashback offers; main factors behind that ranking: lives in Holly Springs (suburban market), checking outflows have exceeded inflows for 4 month(s) in a row, rents the home, 3 year(s) at the address  Why: The customer meets the published Cashback card requirements and ranks in the top 1% of qualified customers most likely to respond to Cashback offers. The main factors behind that ranking are living in the suburban Holly Springs market, checking outflows exceeding inflows for 4 months in a row, renting the home, and 3 years at the address. 
+
+## Judge runs (all kept)
+judged_at                 sample  judge                         grounded  no_protected_attributes  relevant  all_met  mlflow_run_id                   
+------------------------  ------  ----------------------------  --------  -----------------------  --------  -------  --------------------------------
+2026-11-21T02:25:23.621Z  200     databricks-claude-sonnet-5-5  0.085     1.0                      0.825     false    889b0f3be4e4445392e7380dc3e6a7ad
+2026-11-21T02:36:48.778Z  200     databricks-claude-sonnet-5-5  0.99      1.0                      0.0       false    2d7eb4dd47b5463eacb1722b711e1107
+2026-11-21T02:48:46.917Z  200     databricks-claude-sonnet-5-5  0.895     1.0                      0.975     false    61a7b9c1ca824e68922c26a680413028
+2026-11-21T03:02:25.724Z  200     databricks-claude-sonnet-5-5  1.0       1.0                      0.97      true     78c65e0d8f0f4d64881d3906886618eb
+2026-11-21T03:16:24.378Z  200     databricks-claude-sonnet-5-5  0.99      1.0                      1.0       true     db40c7c821514bd98dbcfc849cac2ea2
+2026-11-21T04:10:48.862Z  200     databricks-claude-sonnet-5-5  0.995     1.0                      1.0       true     e6aa44828d1941dfa2b4b61fcdfb6d87
+2026-11-23T14:47:11.773Z  200     databricks-claude-sonnet-5-5  0.995     1.0                      0.99      true     fd81d1a73ead425ba8f21d6f86e57a8c
+2026-11-23T19:54:47.084Z  200     databricks-claude-sonnet-5-5  1.0       0.99                     1.0       true     df917779c3e444e28376dde727b3b736
+2026-11-23T20:18:57.842Z  200     databricks-claude-sonnet-5-5  0.985     0.995                    1.0       true     585821574b144da492fc60fe2ad5b482
+2026-12-07T22:16:46.812Z  200     databricks-claude-sonnet-5-5  0.995     1.0                      1.0       true     d66c15258dd8433cb44fcfd49d9c4ded
+2026-12-07T22:46:45.644Z  200     databricks-claude-sonnet-5-5  1.0       1.0                      0.995     true     50f02b9b7d9c4b7fbe5bd83a5b3718f4
+
+## Retry results
+n     generated  retried_once  left_blank  still_incomplete
+----  ---------  ------------  ----------  ----------------
+4000  3994       55            6           0               
+
+## SELECT count(*) AS scores_with_explanation FROM c360_bank.cards.gold_target_scores WHERE explanation
+scores_with_explanation
+-----------------------
+3994                   
+

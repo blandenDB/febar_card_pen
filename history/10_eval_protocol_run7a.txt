@@ -1,0 +1,67 @@
+# Evidence 10: evaluation protocol results (run 7, after the 2026-12-07 change notes; follow-ups 1 and 2 were added after the initial run 7 result, kept in 10_eval_protocol_run7_initial.txt)
+# Job cards_daily run 620574022737457, task train_and_score; captured 2026-12-08T14:16Z
+
+## EVAL_PROTOCOL.md results (sections 6 and 7), table cards_eval_results
+tier      n_test  top20_n  base_rate  model_top20_rate  baseline_top20_rate  model_no_macro_top20_rate  ratio_vs_baseline
+--------  ------  -------  ---------  ----------------  -------------------  -------------------------  -----------------
+Cashback  44304   8861     0.0333     0.0415            0.0317               0.0423                     1.31             
+Gold      46410   9282     0.037      0.0613            0.0332               0.0633                     1.847            
+Platinum  8244    1649     0.0325     0.0309            0.0224               0.0334                     1.378            
+Silver    33449   6690     0.0351     0.0495            0.0294               0.0487                     1.68             
+
+## SELECT DISTINCT pooled_model_top20_rate, pooled_baseline_top20_rate, pooled_ratio, tiers_at_or_above
+pooled_model_top20_rate  pooled_baseline_top20_rate  pooled_ratio  tiers_at_or_above_baseline  auc_pooled  auc_pooled_no_macro  auc_gain_from_prices  claim_beats_vendor_style_list  claim_cost_of_living  mlflow_run_id                     evaluated_at            
+-----------------------  --------------------------  ------------  --------------------------  ----------  -------------------  --------------------  -----------------------------  --------------------  --------------------------------  ------------------------
+0.0498                   0.0311                      1.603         4                           0.5532      0.5558               -0.0026               true                           false                 a79f6ae1d800423caa4e59ee7ebd07b6  2026-12-07T22:33:10.030Z
+
+## Cohort growth (section 8, run 7): cohorts with at least 200 qualified offers per period, and how many grow above 5% (the bar from run 7) and 10% (the earlier bar)
+cohorts  cohorts_with_enough_volume  growing_above_10pct  growing_above_5pct
+-------  --------------------------  -------------------  ------------------
+351      182                         13                   16                
+
+## Cohorts growing above 5% (largest 8 by 2026 offers): growth 2025 vs 2024 and Jan-Oct 2026 vs Jan-Oct 2025
+cohort                                     n_2026  r2024   r2025   r2026   g_train  g_test  above_10pct
+-----------------------------------------  ------  ------  ------  ------  -------  ------  -----------
+gen_z / Small City / medium / Gold         2027    0.0243  0.0274  0.0311  0.127    0.119   true       
+gen_x / Small City / high / Platinum       1974    0.0338  0.0359  0.0405  0.061    0.053   false      
+gen_x / Exurban / low / Silver             1938    0.03    0.0325  0.0392  0.082    0.194   false      
+silent / Urban Core / high / Cashback      1156    0.0174  0.0246  0.0355  0.41     0.332   true       
+gen_x / Small City / medium / Platinum     1045    0.0279  0.0333  0.0354  0.195    0.193   true       
+silent / Small City / medium / Cashback    796     0.019   0.0237  0.0302  0.246    0.557   true       
+gen_x / Resort/Coastal / high / Gold       781     0.0216  0.0265  0.032   0.23     0.386   true       
+boomer / Resort/Coastal / high / Cashback  661     0.0226  0.0292  0.0333  0.294    0.126   true       
+
+## The planted cohort's Gold rows (Millennial and Gen X, medium income, Suburban / Urban-Suburban / Small City): growth by year
+cohort                                n_2026  r2024   r2025   r2026   g_train  g_test  above_5pct
+------------------------------------  ------  ------  ------  ------  -------  ------  ----------
+gen_x / Small City / medium           16019   0.0362  0.0349  0.0389  -0.036   0.115   false     
+gen_x / Suburban / medium             5001    0.0401  0.0383  0.0432  -0.046   0.088   false     
+gen_x / Urban/Suburban / medium       8991    0.0385  0.0392  0.0428  0.017    0.088   false     
+millennial / Small City / medium      16163   0.0443  0.0449  0.0463  0.013    0.034   false     
+millennial / Suburban / medium        15066   0.0418  0.0453  0.0462  0.084    0.007   false     
+millennial / Urban/Suburban / medium  16269   0.047   0.0523  0.0509  0.113    -0.034  false     
+
+## Follow-up 2a (added after the run 7 result): cash-flow strain model test, pooled test AUC with and without the two cash-flow features (bar +0.01)
+auc_pooled  auc_pooled_no_cash_flow  auc_gain_from_cash_flow  claim_cash_flow_strain
+----------  -----------------------  -----------------------  ----------------------
+0.5532      0.5464                   0.0068                   false                 
+
+## Follow-up 2b (added after the run 7 result): suburban middle class, Gold groceries, January to October 2026, 3 months vs 0 months of strain (bar 1.5x, at least 200 offers each)
+n_3m  rate_3m  n_0m   rate_0m  ratio_3m_vs_0m  claim_met
+----  -------  -----  -------  --------------  ---------
+7773  0.0759   59877  0.0309   2.454           true     
+
+## Gold groceries acceptance by months of cash-flow strain and year: suburban middle class versus everyone else
+segment                strain  y2022   y2023   y2024   y2025   y2026   n     
+---------------------  ------  ------  ------  ------  ------  ------  ------
+suburban_middle_class  0       0.0319  0.0318  0.0322  0.0312  0.0309  387633
+suburban_middle_class  1       0.0388  0.0392  0.0414  0.0438  0.046   191664
+suburban_middle_class  2       0.0437  0.0497  0.0543  0.0566  0.0571  101314
+suburban_middle_class  3       0.0457  0.0536  0.0625  0.0661  0.0759  50790 
+suburban_middle_class  4+      0.0432  0.0425  0.0446  0.0471  0.0498  38623 
+everyone_else          0       0.0308  0.0298  0.0304  0.0298  0.0307  393862
+everyone_else          1       0.03    0.0299  0.031   0.0301  0.0299  132319
+everyone_else          2       0.0339  0.0295  0.0302  0.0302  0.0297  60973 
+everyone_else          3       0.0343  0.0286  0.0289  0.0349  0.035   32390 
+everyone_else          4+      0.0278  0.0362  0.0287  0.0287  0.0309  23478 
+

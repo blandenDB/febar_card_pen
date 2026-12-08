@@ -1,0 +1,192 @@
+# Evidence 02: Lakeflow pipeline cards_pipeline (run 7 data)
+# Full refresh update a7997ee6-4ffe-4d27-ab63-a3f3cd7687a9, then job cards_daily run 620574022737457 (land_files landed the late file, pipeline refresh); captured 2026-12-08T14:16Z
+
+## Row counts by layer
+t                                n       
+-------------------------------  --------
+bronze_ecif_customers            381230  
+silver_customers                 381190  
+silver_customers_quarantine      40      
+bronze_ecif_accounts             640514  
+silver_accounts                  640514  
+bronze_ecif_balances             22900875
+silver_balances_monthly          22900875
+bronze_crm_solicitations         5258950 
+silver_solicitations             5127116 
+silver_solicitations_quarantine  51699   
+bronze_crm_xref                  377441  
+silver_macro_monthly             1316    
+gold_features                    5127116 
+gold_penetration_by_tier         599073  
+gold_cohort_growth               351     
+
+## Solicitation files landed: count, first and last month, the resent June 2025 file and the late March 2026 file
+files  rows     first_file                    last_file                     resent_202506_rows  late_202603_rows
+-----  -------  ----------------------------  ----------------------------  ------------------  ----------------
+59     5258950  crm_solicitations_202201.csv  crm_solicitations_202610.csv  80135               75283           
+
+## Duplicates removed from the resent file
+solicitations_received_twice  duplicate_rows_dropped
+----------------------------  ----------------------
+79310                         79310                 
+
+## Quarantine by rule
+entity         quarantine_reason          n    
+-------------  -------------------------  -----
+customers      credit_score_out_of_range  40   
+solicitations  crm_key_not_in_xref        51165
+solicitations  customer_quarantined       534  
+
+## Load checks (fail-the-update rules)
+solicitation_files  min_rows_per_file  rescued_rows  unmatched_pct
+------------------  -----------------  ------------  -------------
+59                  72501              0             0.99         
+
+## Cleanup: city spelling and Chapel Hill payment fill
+city_as_received  city           n    
+----------------  -------------  -----
+Winston-Salem     Winston-Salem  35173
+
+## SELECT employment_status, count(*) filled, min(monthly_household_pmt) low, percentile_approx(monthly
+employment_status  filled  low      median   high   
+-----------------  ------  -------  -------  -------
+employed           1264    1115.29  1388.24  1671.12
+retired            53      1253.75  1576.27  1809.01
+self_employed      291     1307.87  1618.70  1959.72
+student            4769    654.44   818.50   981.58 
+
+## Customers by record origin
+record_origin  n     
+-------------  ------
+source         381190
+
+## Public price data: interpolated month and coverage
+first_month  last_month  metros  interpolated_months  interpolated_month
+-----------  ----------  ------  -------------------  ------------------
+2019-01-01   2026-10-01  14      1.0                  2025-10-01        
+
+## Qualified solicitations and acceptance (metric inputs)
+solicitations  qualified  acceptance_all  penetration_rate_qualified
+-------------  ---------  --------------  --------------------------
+5127116        4036744    0.0335          0.0342                    
+
+## Card Product Penetration Rate by Tier (accepted / qualified targeted)
+tier      qualified_targeted  accepted  penetration_rate
+--------  ------------------  --------  ----------------
+Cashback  1359930             45520     0.0335          
+Gold      1413046             49727     0.0352          
+Platinum  244192              8408      0.0344          
+Silver    1019576             34367     0.0337          
+
+## Expectation results from the pipeline event log (latest update)
+dataset                             expectation                passed  failed
+----------------------------------  -------------------------  ------  ------
+c360_bank.cards.silver_customers    employed_income_plausible  381080  110   
+c360_bank.cards.silver_customers    known_city                 381190  0     
+c360_bank.cards.silver_customers    payment_present            381190  0     
+c360_bank.cards.silver_load_checks  layout_unchanged           1       0     
+c360_bank.cards.silver_load_checks  no_empty_files             1       0     
+c360_bank.cards.silver_load_checks  xref_match_rate            1       0     
+
+## Reconciliation with generator ground truth (seed volume; never read by the pipeline)
+planted_unmapped_xref  quarantined_unmapped_xref_customers  planted_bad_credit_scores  quarantined_customers  qualified_flag_agrees  solicitations_compared  accepted_flag_agrees
+---------------------  -----------------------------------  -------------------------  ---------------------  ---------------------  ----------------------  --------------------
+3789                   3777                                 40                         40                     5127116                5127116                 5127116             
+
+
+## Cost-of-living cohort (run 7: Millennial and Gen X, medium and high income, Prime and Near Prime, Suburban / Urban-Suburban / Small City): Gold qualified acceptance by months of negative checking net flow and year
+year  strain_months  n      acceptance
+----  -------------  -----  ----------
+2022  0              45436  0.034     
+2022  1              22677  0.0479    
+2022  2              12286  0.0596    
+2022  3              6428   0.0608    
+2022  4+             4947   0.0546    
+2023  0              40035  0.0333    
+2023  1              19797  0.05      
+2023  2              10950  0.07      
+2023  3              5404   0.079     
+2023  4+             4150   0.0569    
+2024  0              35457  0.0334    
+2024  1              17389  0.0557    
+2024  2              9296   0.0839    
+2024  3              4595   0.0988    
+2024  4+             3404   0.0643    
+2025  0              30812  0.0341    
+2025  1              14688  0.0603    
+2025  2              8021   0.0874    
+2025  3              3868   0.1148    
+2025  4+             2681   0.0742    
+2026  0              25281  0.0328    
+2026  1              13553  0.0649    
+2026  2              6445   0.094     
+2026  3              3367   0.136     
+2026  4+             2816   0.0763    
+
+## Same cohort, 3 months of strain: recent movers (in the home since 2020) versus others, Gold groceries, by year
+year  moved_since_2020  n     acceptance
+----  ----------------  ----  ----------
+2022  false             3049  0.0482    
+2022  true              3379  0.0722    
+2023  false             2635  0.0687    
+2023  true              2769  0.0888    
+2024  false             2276  0.0861    
+2024  true              2319  0.1113    
+2025  false             1903  0.0904    
+2025  true              1965  0.1384    
+2026  false             1691  0.107     
+2026  true              1676  0.1653    
+
+## Essentials versus discretionary: same cohort (any strain), qualified acceptance by offer and year
+offer_code  year  n       acceptance
+----------  ----  ------  ----------
+CB_ALL3     2022  118779  0.0377    
+CB_ALL3     2023  103623  0.0393    
+CB_ALL3     2024  90065   0.0407    
+CB_ALL3     2025  78583   0.0425    
+CB_ALL3     2026  67349   0.0425    
+GLD_GROC5   2022  91774   0.0439    
+GLD_GROC5   2023  80336   0.0467    
+GLD_GROC5   2024  70141   0.0514    
+GLD_GROC5   2025  60070   0.0546    
+GLD_GROC5   2026  51462   0.058     
+PLT_BT12    2022  3989    0.0336    
+PLT_BT12    2023  3592    0.0351    
+PLT_BT12    2024  3210    0.0321    
+PLT_BT12    2025  2905    0.0406    
+PLT_BT12    2026  2590    0.0378    
+PLT_TE5     2022  4137    0.0319    
+PLT_TE5     2023  3664    0.0284    
+PLT_TE5     2024  3305    0.023     
+PLT_TE5     2025  2838    0.0236    
+PLT_TE5     2026  2565    0.023     
+SIL_BT6     2022  70861   0.0401    
+SIL_BT6     2023  62212   0.0418    
+SIL_BT6     2024  54281   0.0429    
+SIL_BT6     2025  46854   0.045     
+SIL_BT6     2026  40551   0.0484    
+
+## Gold groceries, 3 months of strain, 2026, same groups: acceptance by geo designation
+geo_designation  n     acceptance
+---------------  ----  ----------
+College Town     8     0.0       
+Exurban          187   0.0749    
+Resort/Coastal   162   0.0556    
+Small City       978   0.1493    
+Suburban         1246  0.1316    
+Urban Core       1506  0.0339    
+Urban/Suburban   1143  0.1295    
+
+## Everyone else (outside the cohort): qualified acceptance by card
+card_product  n        acceptance
+------------  -------  ----------
+Cashback      849421   0.0298    
+Gold          1022797  0.03      
+Platinum      210701   0.035     
+Silver        713483   0.03      
+
+## Offers per customer (one per drive until a card is accepted)
+customers  offers   offers_per_customer  max_offers
+---------  -------  -------------------  ----------
+376229     5127116  13.6                 20        
+

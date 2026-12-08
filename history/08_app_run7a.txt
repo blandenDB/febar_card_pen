@@ -1,0 +1,47 @@
+# Evidence 08: Databricks App cards-campaigns (Streamlit on Lakebase)
+# Captured 2026-12-08T14:16Z (run 7)
+
+## App status
+{
+  "name": "cards-campaigns",
+  "app_status": "RUNNING",
+  "compute_status": "ACTIVE",
+  "active_deployment": "SUCCEEDED"
+}
+
+## App test (tools/test_app.py)
+{
+ "step": "app_test",
+ "city_page": {
+  "metrics": {
+   "New cards": "138,022",
+   "Qualified customers targeted": "4,036,744",
+   "Card Product Penetration Rate": "3.4%"
+  },
+  "charts": 1,
+  "tables": 2
+ },
+ "cohorts_page": {
+  "rows": 16,
+  "charts": 1
+ },
+ "review_page": {
+  "mix_rows": 5,
+  "mix_flags": [
+   "Boomers",
+   "Gen X",
+   "Gen Z",
+   "Silent"
+  ],
+  "targets_listed": 200
+ },
+ "decision_recorded": true,
+ "detail_page": {
+  "target_id": "5ef47e6e-cc84-4482-a5ce-bbf8b05e5b61-GLD_GROC5",
+  "reasons_listed": 3,
+  "history_rows": 4,
+  "latest_decision": "exclude"
+ },
+ "exceptions": 0,
+ "status": "ok"
+}

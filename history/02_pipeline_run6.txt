@@ -1,0 +1,299 @@
+# Evidence 02: Lakeflow pipeline cards_pipeline (run 6 data)
+# Update 1: full refresh (March 2026 file not yet arrived): 693ef20a-a543-4a81-a46e-d533a730830c
+# Update 2: job cards_daily (land_files landed the late file, then pipeline refresh); final end-to-end run 1032907142700692
+
+=================== AFTER UPDATE 1 (before the late file) ===================
+## Row counts by layer
+t                                n      
+-------------------------------  -------
+bronze_ecif_customers            182135 
+silver_customers                 182095 
+silver_customers_quarantine      40     
+bronze_ecif_accounts             240280 
+silver_accounts                  240280 
+bronze_ecif_balances             7066424
+silver_balances_monthly          7066424
+bronze_crm_solicitations         347975 
+silver_solicitations             335065 
+silver_solicitations_quarantine  3371   
+bronze_crm_xref                  180364 
+silver_macro_monthly             1316   
+gold_features                    335065 
+gold_penetration_by_tier         19356  
+gold_cohort_growth               262    
+
+## Solicitation files landed (resent June 2025 file present; March 2026 not yet arrived)
+file                                 rows 
+-----------------------------------  -----
+crm_solicitations_202311.csv         8720 
+crm_solicitations_202312.csv         8572 
+crm_solicitations_202401.csv         8419 
+crm_solicitations_202402.csv         8798 
+crm_solicitations_202403.csv         8698 
+crm_solicitations_202404.csv         8633 
+crm_solicitations_202405.csv         8764 
+crm_solicitations_202406.csv         8841 
+crm_solicitations_202407.csv         8866 
+crm_solicitations_202408.csv         9031 
+crm_solicitations_202409.csv         8986 
+crm_solicitations_202410.csv         8848 
+crm_solicitations_202411.csv         9205 
+crm_solicitations_202412.csv         9158 
+crm_solicitations_202501.csv         9157 
+crm_solicitations_202502.csv         9103 
+crm_solicitations_202503.csv         9195 
+crm_solicitations_202504.csv         9202 
+crm_solicitations_202505.csv         9567 
+crm_solicitations_202506.csv         9539 
+crm_solicitations_202506_resend.csv  9539 
+crm_solicitations_202507.csv         9464 
+crm_solicitations_202508.csv         9701 
+crm_solicitations_202509.csv         9687 
+crm_solicitations_202510.csv         9742 
+crm_solicitations_202511.csv         10089
+crm_solicitations_202512.csv         10099
+crm_solicitations_202601.csv         10171
+crm_solicitations_202602.csv         11642
+crm_solicitations_202604.csv         11319
+crm_solicitations_202605.csv         11141
+crm_solicitations_202606.csv         11285
+crm_solicitations_202607.csv         11333
+crm_solicitations_202608.csv         10946
+crm_solicitations_202609.csv         11227
+crm_solicitations_202610.csv         11288
+
+## Duplicates removed from the resent file
+solicitations_received_twice  duplicate_rows_dropped
+----------------------------  ----------------------
+9459                          9459                  
+
+## Quarantine by rule
+entity         quarantine_reason          n   
+-------------  -------------------------  ----
+customers      credit_score_out_of_range  40  
+solicitations  crm_key_not_in_xref        3293
+solicitations  customer_quarantined       78  
+
+## Load checks (fail-the-update rules)
+solicitation_files  min_rows_per_file  rescued_rows  unmatched_pct
+------------------  -----------------  ------------  -------------
+36                  8419               0             0.97         
+
+## Cleanup: city spelling and Chapel Hill payment fill
+city_as_received  city           n    
+----------------  -------------  -----
+Winston-salem     Winston-Salem  12082
+Winston-Salem     Winston-Salem  120  
+
+## SELECT employment_status, count(*) filled, min(monthly_household_pmt) low, percentile_approx(monthly
+employment_status  filled  low      median   high   
+-----------------  ------  -------  -------  -------
+employed           818     744.15   922.67   1113.82
+retired            38      1112.32  1387.65  1651.09
+self_employed      167     768.11   956.12   1147.66
+student            1530    404.91   508.73   607.07 
+unemployed         99      1078.23  1316.46  1609.75
+
+## Customers by record origin
+record_origin    n     
+---------------  ------
+added_synthetic  6248  
+adjusted         81    
+source           175766
+
+## Public price data: interpolated month and coverage
+first_month  last_month  metros  interpolated_months  interpolated_month
+-----------  ----------  ------  -------------------  ------------------
+2019-01-01   2026-10-01  14      1.0                  2025-10-01        
+
+## Qualified solicitations and acceptance (metric inputs)
+solicitations  qualified  acceptance_all  penetration_rate_qualified
+-------------  ---------  --------------  --------------------------
+335065         147341     0.0599          0.0617                    
+
+## Card Product Penetration Rate by Tier (accepted / qualified targeted)
+tier      qualified_targeted  accepted  penetration_rate
+--------  ------------------  --------  ----------------
+Cashback  45477               2833      0.0623          
+Gold      40558               2531      0.0624          
+Platinum  9791                838       0.0856          
+Silver    51515               2886      0.056           
+
+## Expectation results from the pipeline event log (latest update)
+dataset                             expectation                passed  failed
+----------------------------------  -------------------------  ------  ------
+c360_bank.cards.silver_customers    employed_income_plausible  182095  0     
+c360_bank.cards.silver_customers    known_city                 182095  0     
+c360_bank.cards.silver_customers    payment_present            182095  0     
+c360_bank.cards.silver_load_checks  layout_unchanged           1       0     
+c360_bank.cards.silver_load_checks  no_empty_files             1       0     
+c360_bank.cards.silver_load_checks  xref_match_rate            1       0     
+
+## Reconciliation with generator ground truth (seed volume; never read by the pipeline)
+planted_unmapped_xref  quarantined_unmapped_xref  planted_bad_credit_scores  quarantined_customers  qualified_flag_agrees  solicitations_compared  accepted_flag_agrees
+---------------------  -------------------------  -------------------------  ---------------------  ---------------------  ----------------------  --------------------
+1771                   3293                       40                         40                     335065                 335065                  335065              
+
+
+=================== AFTER LATE FILE (end-to-end run) ===================
+## Row counts by layer
+t                                n      
+-------------------------------  -------
+bronze_ecif_customers            182135 
+silver_customers                 182095 
+silver_customers_quarantine      40     
+bronze_ecif_accounts             240280 
+silver_accounts                  240280 
+bronze_ecif_balances             7066424
+silver_balances_monthly          7066424
+bronze_crm_solicitations         359373 
+silver_solicitations             346367 
+silver_solicitations_quarantine  3467   
+bronze_crm_xref                  180364 
+silver_macro_monthly             1316   
+gold_features                    346367 
+gold_penetration_by_tier         19918  
+gold_cohort_growth               262    
+
+## Solicitation files landed (resent June 2025 file present; March 2026 not yet arrived)
+file                                 rows 
+-----------------------------------  -----
+crm_solicitations_202311.csv         8720 
+crm_solicitations_202312.csv         8572 
+crm_solicitations_202401.csv         8419 
+crm_solicitations_202402.csv         8798 
+crm_solicitations_202403.csv         8698 
+crm_solicitations_202404.csv         8633 
+crm_solicitations_202405.csv         8764 
+crm_solicitations_202406.csv         8841 
+crm_solicitations_202407.csv         8866 
+crm_solicitations_202408.csv         9031 
+crm_solicitations_202409.csv         8986 
+crm_solicitations_202410.csv         8848 
+crm_solicitations_202411.csv         9205 
+crm_solicitations_202412.csv         9158 
+crm_solicitations_202501.csv         9157 
+crm_solicitations_202502.csv         9103 
+crm_solicitations_202503.csv         9195 
+crm_solicitations_202504.csv         9202 
+crm_solicitations_202505.csv         9567 
+crm_solicitations_202506.csv         9539 
+crm_solicitations_202506_resend.csv  9539 
+crm_solicitations_202507.csv         9464 
+crm_solicitations_202508.csv         9701 
+crm_solicitations_202509.csv         9687 
+crm_solicitations_202510.csv         9742 
+crm_solicitations_202511.csv         10089
+crm_solicitations_202512.csv         10099
+crm_solicitations_202601.csv         10171
+crm_solicitations_202602.csv         11642
+crm_solicitations_202603.csv         11398
+crm_solicitations_202604.csv         11319
+crm_solicitations_202605.csv         11141
+crm_solicitations_202606.csv         11285
+crm_solicitations_202607.csv         11333
+crm_solicitations_202608.csv         10946
+crm_solicitations_202609.csv         11227
+crm_solicitations_202610.csv         11288
+
+## Duplicates removed from the resent file
+solicitations_received_twice  duplicate_rows_dropped
+----------------------------  ----------------------
+9459                          9459                  
+
+## Quarantine by rule
+entity         quarantine_reason          n   
+-------------  -------------------------  ----
+customers      credit_score_out_of_range  40  
+solicitations  crm_key_not_in_xref        3389
+solicitations  customer_quarantined       78  
+
+## Load checks (fail-the-update rules)
+solicitation_files  min_rows_per_file  rescued_rows  unmatched_pct
+------------------  -----------------  ------------  -------------
+37                  8419               0             0.97         
+
+## Cleanup: city spelling and Chapel Hill payment fill
+city_as_received  city           n    
+----------------  -------------  -----
+Winston-salem     Winston-Salem  12082
+Winston-Salem     Winston-Salem  120  
+
+## SELECT employment_status, count(*) filled, min(monthly_household_pmt) low, percentile_approx(monthly
+employment_status  filled  low      median   high   
+-----------------  ------  -------  -------  -------
+employed           818     744.15   922.67   1113.82
+retired            38      1112.32  1387.65  1651.09
+self_employed      167     768.11   956.12   1147.66
+student            1530    404.91   508.73   607.07 
+unemployed         99      1078.23  1316.46  1609.75
+
+## Customers by record origin
+record_origin    n     
+---------------  ------
+added_synthetic  6248  
+adjusted         81    
+source           175766
+
+## Public price data: interpolated month and coverage
+first_month  last_month  metros  interpolated_months  interpolated_month
+-----------  ----------  ------  -------------------  ------------------
+2019-01-01   2026-10-01  14      1.0                  2025-10-01        
+
+## Qualified solicitations and acceptance (metric inputs)
+solicitations  qualified  acceptance_all  penetration_rate_qualified
+-------------  ---------  --------------  --------------------------
+346367         151938     0.0599          0.0615                    
+
+## Card Product Penetration Rate by Tier (accepted / qualified targeted)
+tier      qualified_targeted  accepted  penetration_rate
+--------  ------------------  --------  ----------------
+Cashback  46912               2901      0.0618          
+Gold      41710               2600      0.0623          
+Platinum  10038               863       0.086           
+Silver    53278               2982      0.056           
+
+## Expectation results from the pipeline event log (latest update)
+dataset                             expectation                passed  failed
+----------------------------------  -------------------------  ------  ------
+c360_bank.cards.silver_customers    employed_income_plausible  182095  0     
+c360_bank.cards.silver_customers    known_city                 182095  0     
+c360_bank.cards.silver_customers    payment_present            182095  0     
+c360_bank.cards.silver_load_checks  layout_unchanged           1       0     
+c360_bank.cards.silver_load_checks  no_empty_files             1       0     
+c360_bank.cards.silver_load_checks  xref_match_rate            1       0     
+
+## Reconciliation with generator ground truth (seed volume; never read by the pipeline)
+planted_unmapped_xref  quarantined_unmapped_xref_customers  planted_bad_credit_scores  quarantined_customers  qualified_flag_agrees  solicitations_compared  accepted_flag_agrees
+---------------------  -----------------------------------  -------------------------  ---------------------  ---------------------  ----------------------  --------------------
+1771                   1771                                 40                         40                     346367                 346367                  346367              
+
+
+## Featured segments, gasoline rule and generations: qualified acceptance by campaign year (pipeline tables)
+segment                                 n       y1      y2      y3    
+--------------------------------------  ------  ------  ------  ------
+All qualified offers                    151938  0.0621  0.0601  0.0623
+Generation: boomer                      29700   0.039   0.0355  0.0331
+Generation: gen_x                       49031   0.0692  0.072   0.0741
+Generation: gen_z                       10009   0.0462  0.0456  0.0494
+Generation: millennial                  49513   0.0798  0.0759  0.0847
+Generation: silent                      13685   0.0273  0.0211  0.0209
+Gold grocery segment                    5464    0.1171  0.1418  0.1821
+Platinum 0% balance transfer segment    3875    0.1375  0.1851  0.1883
+Same segment, travel and entertainment  1967    0.0287  0.0122  0.0033
+
+## Gasoline rule: Cashback acceptance for non mass affluent Millennials and Gen X in suburban, exurban, suburban-style metro and fast-growing mid-size markets, by previous month's gasoline price
+gas_band           n     acceptance
+-----------------  ----  ----------
+1: <= $3.00        517   0.0561    
+2: $3.00 to $3.25  1522  0.1367    
+3: > $3.25         1311  0.2311    
+
+## Offers per customer and repeat offers
+offer_number  offers  acceptance
+------------  ------  ----------
+1             180324  0.0608    
+2             119446  0.0589    
+3             41323   0.0595    
+4             5274    0.055     
+

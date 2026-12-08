@@ -1,0 +1,31 @@
+# Evidence 10: evaluation protocol results (run 6, after the 2026-11-23 run 6 change note; runs 1 to 5 kept)
+# Job cards_daily run 1032907142700692, task train_and_score; captured 2026-11-23T20:20Z
+
+## EVAL_PROTOCOL.md results (sections 6 and 7), table cards_eval_results
+tier      n_test  top20_n  base_rate  model_top20_rate  baseline_top20_rate  model_no_macro_top20_rate  ratio_vs_baseline
+--------  ------  -------  ---------  ----------------  -------------------  -------------------------  -----------------
+Cashback  3383    677      0.0647     0.1123            0.0679               0.1137                     1.652            
+Gold      2908    582      0.0646     0.1151            0.055                0.1168                     2.094            
+Platinum  701     140      0.0913     0.15              0.0429               0.1571                     3.5              
+Silver    4015    803      0.055      0.0772            0.0523               0.066                      1.476            
+
+## SELECT DISTINCT pooled_model_top20_rate, pooled_baseline_top20_rate, pooled_ratio, tiers_at_or_above
+pooled_model_top20_rate  pooled_baseline_top20_rate  pooled_ratio  tiers_at_or_above_baseline  auc_pooled  auc_pooled_no_macro  auc_gain_from_prices  claim_beats_vendor_style_list  claim_cost_of_living  mlflow_run_id                     evaluated_at            
+-----------------------  --------------------------  ------------  --------------------------  ----------  -------------------  --------------------  -----------------------------  --------------------  --------------------------------  ------------------------
+0.1026                   0.0572                      1.794         4                           0.604       0.6064               -0.0024               true                           false                 64f3651e168b47ea9e7cc31ba5e88579  2026-11-23T20:03:04.477Z
+
+## Cohort growth claim (section 8, run 6): Y2 vs Y1 and Y3 vs Y2 both above 10%, at least 200 qualified offers each year
+generation  market_type  mass_affluent  tier      n_y1  n_y2  n_y3  rate_y1  rate_y2  rate_y3  growth_y2_vs_y1  growth_y3_vs_y2
+----------  -----------  -------------  --------  ----  ----  ----  -------  -------  -------  ---------------  ---------------
+gen_x       exurban      true           Cashback  223   271   265   0.0628   0.0701   0.0792   0.117            0.13           
+gen_x       urban_core   true           Gold      1208  1254  1223  0.0455   0.0622   0.0736   0.366            0.183          
+millennial  suburban     true           Gold      1293  1178  1128  0.1098   0.1299   0.1817   0.183            0.399          
+millennial  urban_core   true           Platinum  778   724   689   0.1041   0.1174   0.1306   0.128            0.113          
+gen_x       urban_core   true           Silver    662   675   676   0.0483   0.0696   0.0858   0.44             0.232          
+silent      urban_core   false          Silver    348   349   376   0.0201   0.0258   0.0293   0.282            0.134          
+
+## SELECT count(*) AS cohorts, count_if(least(n_y1, n_y2, n_y3) >= 200) AS cohorts_with_enough_volume, 
+cohorts  cohorts_with_enough_volume  growing_above_10pct
+-------  --------------------------  -------------------
+262      57                          6                  
+

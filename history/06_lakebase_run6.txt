@@ -1,0 +1,81 @@
+# Evidence 06: Lakebase serving (project cards-lakebase, database cards)
+# Job cards_daily run 1032907142700692; captured 2026-11-23T20:20Z. pg_cohort_growth was retired before run 6 (schema change) and replaced by pg_cohort_growth_yearly.
+
+## Synced table refresh (task stdout)
+{"step": "refresh_synced_tables", "status": "ok", "tables": {"pg_target_list": {"update": "COMPLETED", "synced_table_state": "SYNCED_TABLE_ONLINE_NO_PENDING_UPDATE"}, "pg_campaign_roster": {"update": "COMPLETED", "synced_table_state": "SYNCED_TABLE_ONLINE_NO_PENDING_UPDATE"}, "pg_selection_mix": {"update": "COMPLETED", "synced_table_state": "SYNCED_TABLE_ONLINE_NO_PENDING_UPDATE"}, "pg_city_summary": {"update": "COMPLETED", "synced_table_state": "SYNCED_TABLE_ONLINE_NO_PENDING_UPDATE"}, "pg_cohort_growth_yearly": {"update": "COMPLETED", "synced_table_state": "SYNCED_TABLE_ONLINE_NO_PENDING_UPDATE"}}}
+
+## Postgres access checks (task stdout)
+{
+    "task": "postgres_setup",
+    "status": "ok",
+    "app_role_granted": true,
+    "checks": {
+        "synced_targets_total": 36283,
+        "synced_regions": "Charlotte,Coast,Mountains,SC Midlands and Upstate,Triad,Triangle",
+        "roster_reviewer": {
+            "targets": 21781,
+            "regions": "Triad,Triangle",
+            "city_summary_rows": 19918
+        },
+        "not_in_roster": {
+            "targets": 0,
+            "regions": null,
+            "city_summary_rows": 0
+        },
+        "no_identity_set": {
+            "targets": 0,
+            "regions": null,
+            "city_summary_rows": 0
+        },
+        "synced_table_direct_access": "denied",
+        "review_insert_own_region": "allowed",
+        "review_insert_other_region": "rejected by row-level security"
+    }
+}
+
+## Serving copies in Unity Catalog (sources of the synced tables)
+t                        n    
+-----------------------  -----
+serving_target_list      36283
+serving_campaign_roster  1    
+serving_selection_mix    116  
+serving_city_summary     19918
+serving_cohort_growth    262  
+
+## Target list by region and tier (what the campaign team reviews)
+campaign_region          card_product  targets  with_explanation
+-----------------------  ------------  -------  ----------------
+Charlotte                Cashback      333      0               
+Charlotte                Gold          196      0               
+Charlotte                Platinum      842      389             
+Charlotte                Silver        663      15              
+Coast                    Cashback      2609     0               
+Coast                    Gold          1391     0               
+Coast                    Platinum      538      147             
+Coast                    Silver        3582     224             
+Mountains                Cashback      36       0               
+Mountains                Gold          1        0               
+Mountains                Platinum      4        0               
+Mountains                Silver        92       1               
+SC Midlands and Upstate  Cashback      1707     36              
+SC Midlands and Upstate  Gold          537      0               
+SC Midlands and Upstate  Platinum      14       6               
+SC Midlands and Upstate  Silver        1957     83              
+Triad                    Cashback      3044     92              
+Triad                    Gold          1906     1               
+Triad                    Platinum      10       0               
+Triad                    Silver        4830     311             
+Triangle                 Cashback      4029     869             
+Triangle                 Gold          3226     999             
+Triangle                 Platinum      1052     390             
+Triangle                 Silver        3684     355             
+
+## Age-group selection mix shown on the review screen (Triangle, Gold)
+age_group   qualified  selected  share_of_qualified  share_of_selected  adverse_impact_ratio
+----------  ---------  --------  ------------------  -----------------  --------------------
+boomer      1688       36        0.131               0.011              0.05                
+gen_x       3374       699       0.261               0.217              0.487               
+gen_z       1008       111       0.078               0.034              0.259               
+millennial  5570       2368      0.431               0.734              1.0                 
+silent      1289       12        0.1                 0.004              0.022               
+

@@ -1,0 +1,54 @@
+# Evidence 01: synthetic data generation (run 6: 36 months, 12 quarterly drives, multiple offers, gasoline rule)
+# Job cards_setup, 2026-11-23T20:19Z
+
+{
+  "source_customers": 175885,
+  "adjusted_winston_salem": 81,
+  "added_customers": {
+    "gold_segment_boost": 1491,
+    "gold_suburb": 1300,
+    "greensboro_homeowner_gold_fit": 300,
+    "greensboro_homeowner_mixed": 700,
+    "high_payer": 300,
+    "platinum_bt": 2159
+  },
+  "total_customers": 182135,
+  "acceptance_rate_overall": 0.0599,
+  "offers_per_customer": {
+    "1": 61488,
+    "2": 78920,
+    "3": 36402,
+    "4": 5325
+  },
+  "accounts": 240280,
+  "balance_rows": 7066424,
+  "balance_months": 42,
+  "solicitations": 349834,
+  "customers_with_offers": 182135,
+  "solicitation_files": 36,
+  "late_file_held_back": "crm_solicitations_202603.csv",
+  "late_file_rows": 11398,
+  "resend_file_duplicate_rows": 9539,
+  "xref_unmapped_customers": 1771,
+  "bad_credit_scores": 40,
+  "qualified_solicitations": 153369,
+  "qualified_acceptance_rate": 0.0615,
+  "segment_offers": {
+    "seg_platinum_bt": 6133,
+    "seg_gold": 6194,
+    "seg_silver": 270,
+    "seg_gasoline": 2857,
+    "repeat_same_tier": 76573
+  },
+  "acceptance_by_year": {
+    "1": 0.0609,
+    "2": 0.0587,
+    "3": 0.0601
+  },
+  "acceptance_by_card_qualified": {
+    "Silver": 0.0559,
+    "Gold": 0.0624,
+    "Platinum": 0.0857,
+    "Cashback": 0.0619
+  }
+}

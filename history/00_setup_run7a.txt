@@ -1,0 +1,28 @@
+# Evidence 00: setup and one end-to-end run (run 7)
+# Captured 2026-12-08T14:16Z
+
+## Job cards_setup run 757643433972605
+state: SUCCESS | start 2026-12-07T21:01Z | end 2026-12-07T21:10Z | repairs: 0
+  access_policies          SUCCESS  0.3 min
+  generate                 SUCCESS  9.1 min
+
+## Job cards_daily run 620574022737457
+state: SUCCESS | start 2026-12-07T22:27Z | end 2026-12-07T22:47Z | repairs: 0
+  views_and_tags           SUCCESS  0.2 min
+  postgres_setup           SUCCESS  0.7 min
+  train_and_score          SUCCESS  5.9 min
+  genai_judge              SUCCESS  3.0 min
+  reviews_back             SUCCESS  0.6 min
+  target_scores_policy     SUCCESS  0.1 min
+  pipeline                 SUCCESS  1.5 min
+  access_policies          SUCCESS  0.1 min
+  land_files               SUCCESS  0.2 min
+  explanations             SUCCESS  8.1 min
+  serving_tables           SUCCESS  0.3 min
+  refresh_synced_tables    SUCCESS  1.4 min
+
+## Pipeline full refresh before the daily run
+update a7997ee6-4ffe-4d27-ab63-a3f3cd7687a9: COMPLETED (full_refresh=true)
+
+## Schedule
+cards_daily schedule: 0 30 0 * * ? America/New_York PAUSED

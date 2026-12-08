@@ -1,0 +1,45 @@
+# Evidence 11: GenAI judge (final end-to-end run). Earlier runs: 11_genai_judge_run1..4.txt and the judge run table below.
+# Job cards_daily run 970134640367409, task genai_judge; captured 2026-11-21T04:12Z
+
+{
+    "task": "genai_judge",
+    "sample": 200,
+    "generator": "databricks-claude-haiku-5-5",
+    "judge": "databricks-claude-sonnet-5-5",
+    "pass_rates": {
+        "grounded": 0.995,
+        "no_protected_attributes": 1.0,
+        "relevant": 1.0
+    },
+    "bar": 0.95,
+    "met": {
+        "grounded": true,
+        "no_protected_attributes": true,
+        "relevant": true
+    },
+    "claim": "explanations meet the protocol bar",
+    "examples_of_failures": [
+        {
+            "card": "Silver",
+            "failed": [
+                "grounded"
+            ],
+            "explanation": "Why: The customer meets the published Silver card requirements and ranks in the top 1% of qualified customers most likely to respond to Silver offers, driven mainly by living in the suburban-style Winston-Salem metro market. Prices have risen in the area over the last three months, with gasoline up 6.2% and groceries up 0.3% (South region figures, offered as context only).",
+            "rationale": {
+                "grounded": "Most of the response matches the given facts. The customer meets the published Silver requirements, is in the top 1% of qualified customers likely to respond, lives in a suburban-style Winston-Salem metro market, gasoline is up 6.2% and groceries up 0.3%, and these are South region figures offered a"
+            }
+        }
+    ],
+    "mlflow_run_id": "e6aa44828d1941dfa2b4b61fcdfb6d87"
+}
+
+## Judge runs (all kept)
+judged_at                 sample  judge                         grounded  no_protected_attributes  relevant  all_met  mlflow_run_id                   
+------------------------  ------  ----------------------------  --------  -----------------------  --------  -------  --------------------------------
+2026-11-21T02:25:23.621Z  200     databricks-claude-sonnet-5-5  0.085     1.0                      0.825     false    889b0f3be4e4445392e7380dc3e6a7ad
+2026-11-21T02:36:48.778Z  200     databricks-claude-sonnet-5-5  0.99      1.0                      0.0       false    2d7eb4dd47b5463eacb1722b711e1107
+2026-11-21T02:48:46.917Z  200     databricks-claude-sonnet-5-5  0.895     1.0                      0.975     false    61a7b9c1ca824e68922c26a680413028
+2026-11-21T03:02:25.724Z  200     databricks-claude-sonnet-5-5  1.0       1.0                      0.97      true     78c65e0d8f0f4d64881d3906886618eb
+2026-11-21T03:16:24.378Z  200     databricks-claude-sonnet-5-5  0.99      1.0                      1.0       true     db40c7c821514bd98dbcfc849cac2ea2
+2026-11-21T04:10:48.862Z  200     databricks-claude-sonnet-5-5  0.995     1.0                      1.0       true     e6aa44828d1941dfa2b4b61fcdfb6d87
+

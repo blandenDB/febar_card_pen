@@ -1,0 +1,40 @@
+# Evidence 09: review loop (app -> Lakebase -> Unity Catalog -> Genie), run 7b data
+# Captured 2026-12-08T20:07Z
+
+## 1. Decision recorded in the app (tools/test_app.py, detail page)
+{
+ "target_id": "bc9f3404-5dd2-4466-848c-c795405954ff-GLD_GROC5",
+ "reasons_listed": 3,
+ "history_rows": 2,
+ "latest_decision": "exclude"
+}
+
+## 2. Copied to Unity Catalog (task reviews_back, latest cards_daily run; decisions recorded after that run are copied by the next nightly run)
+{"task": "reviews_to_uc", "status": "ok", "lakebase_rows": 7, "uc_rows_before": 7, "uc_rows_after": 7, "decisions": {"exclude": 7}}
+
+## 3. Review totals in Unity Catalog (gated view used by Genie)
+campaign_region  tier  decision  reviews  last_review_at          
+---------------  ----  --------  -------  ------------------------
+Triangle         Gold  exclude   7        2026-12-08T14:19:52.006Z
+
+
+## 4. Genie (space 01f1e55c4c5d176cb2dc15ceb85022f1)
+Q: How have campaign reviewers decided on the next campaign's targets, by region and tier?
+Genie SQL:
+SELECT
+  `campaign_region`,
+  `tier`,
+  `decision`,
+  SUM(`reviews`) AS `reviews`,
+  MAX(`last_review_at`) AS `last_review_at`
+FROM `c360_bank`.`cards`.`v_review_summary`
+WHERE `campaign_region` IS NOT NULL
+  AND `tier` IS NOT NULL
+  AND `decision` IS NOT NULL
+GROUP BY `campaign_region`, `tier`, `decision`
+ORDER BY `campaign_region`, `tier`, `decision`
+Genie answer:
+In the visible result, campaign reviewers chose **exclude** for **Gold** in the **Triangle** region, with **7** reviews and the latest review timestamp of **2026-12-08 14:19:52 UTC**. Based on the visible data, the only region-tier decision shown is **Triangle / Gold = exclude**, so exclusions are the full pattern available here.
+Result:
+campaign_region | tier | decision | reviews | last_review_at
+Triangle | Gold | exclude | 7 | 2026-12-08T14:19:52.006Z

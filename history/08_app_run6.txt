@@ -1,0 +1,22 @@
+# Evidence 08: Databricks App cards-campaigns (Streamlit on Lakebase)
+# Captured 2026-11-23T20:30Z
+
+## App status
+{
+  "name": "cards-campaigns",
+  "url": "https://cards-campaigns-7474657021109872.aws.databricksapps.com",
+  "compute_status": {
+    "message": "App compute is running.",
+    "state": "ACTIVE"
+  },
+  "app_status": {
+    "message": "App has status: App is running",
+    "state": "RUNNING"
+  }
+}
+active deployment: 01f1e7785fc4112e856223310b2d3575 SUCCEEDED 2026-11-23T19:59:28Z
+
+## App test (tools/test_app.py, Streamlit AppTest against the real Lakebase views, acting as the roster reviewer), run 6 data
+{"step": "app_test", "city_page": {"metrics": {"New cards": "9,346", "Qualified customers targeted": "151,938", "Card Product Penetration Rate": "6.2%"}, "charts": 1, "tables": 2}, "cohorts_page": {"rows": 6, "charts": 1}, "review_page": {"mix_rows": 5, "mix_flags": ["Boomers", "Gen X", "Gen Z", "Silent"], "targets_listed": 200}, "decision_recorded": true, "detail_page": {"target_id": "2c474be0-762a-4df2-ae3e-0f6f7bb788a9-GLD_GROC5", "reasons_listed": 3, "history_rows": 1, "latest_decision": "exclude"}, "exceptions": 0, "status": "ok"}
+
+Screens: (1) New cards by city with drill-down to tier and cohort, (2) Growing cohorts by campaign year, (3) Target review with the age-group fairness check and accept or exclude, (4) Target detail with reasons and review history.

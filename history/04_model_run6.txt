@@ -1,0 +1,49 @@
+# Evidence 04: acceptance model and target scores (run 6; earlier runs in *_run1..4.txt, *_final_before_715.txt and git history for run 5)
+# Job cards_daily run 1032907142700692, task train_and_score; captured 2026-11-23T20:19Z
+
+## Run summary (task stdout)
+{"task": "train_and_score", "train_rows": 77944, "test_rows": 11007, "auc_by_offer": {"SIL_BT6": {"model": 0.5753, "model_no_macro": 0.5616, "baseline": 0.473, "n_test": 4015, "accepts_test": 221}, "GLD_GROC5": {"model": 0.6301, "model_no_macro": 0.6381, "baseline": 0.4657, "n_test": 2908, "accepts_test": 188}, "PLT_BT12": {"model": 0.5352, "model_no_macro": 0.5475, "baseline": 0.414, "n_test": 436, "accepts_test": 61}, "PLT_TE5": {"model": 0.8053, "model_no_macro": 0.7863, "baseline": 0.4135, "n_test": 265, "accepts_test": 3}, "CB_ALL3": {"model": 0.6233, "model_no_macro": 0.6116, "baseline": 0.5364, "n_test": 3383, "accepts_test": 219}}, "top20_by_tier": [{"tier": "Silver", "n_test": 4015, "top20_n": 803, "base_rate": 0.055, "model_top20_rate": 0.0772, "baseline_top20_rate": 0.0523, "model_no_macro_top20_rate": 0.066, "ratio_vs_baseline": 1.476}, {"tier": "Gold", "n_test": 2908, "top20_n": 582, "base_rate": 0.0646, "model_top20_rate": 0.1151, "baseline_top20_rate": 0.055, "model_no_macro_top20_rate": 0.1168, "ratio_vs_baseline": 2.094}, {"tier": "Platinum", "n_test": 701, "top20_n": 140, "base_rate": 0.0913, "model_top20_rate": 0.15, "baseline_top20_rate": 0.0429, "model_no_macro_top20_rate": 0.1571, "ratio_vs_baseline": 3.5}, {"tier": "Cashback", "n_test": 3383, "top20_n": 677, "base_rate": 0.0647, "model_top20_rate": 0.1123, "baseline_top20_rate": 0.0679, "model_no_macro_top20_rate": 0.1137, "ratio_vs_baseline": 1.652}], "pooled_model_top20_rate": 0.1026, "pooled_baseline_top20_rate": 0.0572, "pooled_ratio": 1.794, "tiers_at_or_above_baseline": 4, "auc_pooled": 0.604, "auc_pooled_no_macro": 0.6064, "auc_gain_from_prices": -0.0025, "claims": {"beats_vendor_style_list": true, "cost_of_living_improves_targeting": false}, "fairness_flags": [{"attribute": "generation", "group_value": "boomer", "n_test_qualified": 1999, "selected_top20": 127, "selection_share": 0.0635, "adverse_impact_ratio": 0.206, "flag_below_0_8": true}, {"attribute": "generation", "group_value": "gen_x", "n_test_qualified": 3405, "selected_top20": 759, "selection_share": 0.2229, "adverse_impact_ratio": 0.722, "flag_below_0_8": true}, {"attribute": "generation", "group_value": "gen_z", "n_test_qualified": 1150, "selected_top20": 224, "selection_share": 0.1948, "adverse_impact_ratio": 0.631, "flag_below_0_8": true}, {"attribute": "generation", "group_value": "silent", "n_test_qualified": 1001, "selected_top20": 26, "selection_share": 0.026, "adverse_impact_ratio": 0.084, "flag_below_0_8": true}, {"attribute": "marital_status", "group_value": "widowed", "n_test_qualified": 413, "selected_top20": 55, "selection_share": 0.1332, "adverse_impact_ratio": 0.56, "flag_below_0_8": true}], "registered_model": "c360_bank.cards.cards_acceptance_model", "model_version": "9", "eval_run_id": "64f3651e168b47ea9e7cc31ba5e88579", "targets_scored": 181413, "top20_targets": 36283, "reason_1_mix": {"city": 62213, "credit_score": 31943, "annual_income": 23114, "monthly_household_pmt": 12511, "house_prices": 11920, "avg6_total_balance": 9847, "tenure": 9681, "cost_of_living": 8777, "home": 7597, "offer_history": 2162, "mass_affluent": 790, "employment": 760, "accounts": 98}, "features": ["annual_income", "credit_score", "monthly_household_pmt", "residence_year", "years_at_residence", "tenure_years", "n_accounts", "has_savings", "has_money_market", "avg6_total_balance", "mass_affluent", "urban_suburban", "low_cost_market", "prior_offers", "prior_same_tier_offers", "food_at_home_3m_change", "gasoline_3m_change", "cpi_all_items_yoy", "used_vehicles_yoy", "new_vehicles_yoy", "gasoline_usd_per_gallon", "house_price_yoy", "city", "market_type", "own_rent_home", "employment_status", "preferred_channel", "campaign_region"]}
+
+## Target list for the next campaign (gold_target_scores)
+card_product  offer_code  targets  top20_targets  avg_score  avg_score_top20  model_version
+------------  ----------  -------  -------------  ---------  ---------------  -------------
+Cashback      CB_ALL3     58789    11758          0.0578     0.0904           9            
+Gold          GLD_GROC5   36283    7257           0.0584     0.1075           9            
+Platinum      PLT_BT12    6150     2445           0.1173     0.2298           9            
+Platinum      PLT_TE5     6150     15             0.0035     0.2612           9            
+Silver        SIL_BT6     74041    14808          0.0527     0.0754           9            
+
+## Top reason mix (reason_1_code)
+reason_1_code          targets
+---------------------  -------
+city                   62213  
+credit_score           31943  
+annual_income          23114  
+monthly_household_pmt  12511  
+house_prices           11920  
+avg6_total_balance     9847   
+tenure                 9681   
+cost_of_living         8777   
+home                   7597   
+offer_history          2162   
+mass_affluent          790    
+employment             760    
+accounts               98     
+
+## Sample top targets (synthetic customers)
+target_id                                       card_product  offer_code  city        score   rank_in_tier  reason_1                              reason_2                                                   reason_3                                                                                                                                     
+----------------------------------------------  ------------  ----------  ----------  ------  ------------  ------------------------------------  ---------------------------------------------------------  ---------------------------------------------------------------------------------------------------------------------------------------------
+46759a7c-760f-441c-b16c-072caa013ab9-CB_ALL3    Cashback      CB_ALL3     Burlington  0.2856  1             lives in Burlington (exurban market)  below the mass affluent band for the local cost of living  credit score 802                                                                                                                             
+fb8a80fa-8a17-476b-9af1-503923003c9e-CB_ALL3    Cashback      CB_ALL3     Burlington  0.2856  2             lives in Burlington (exurban market)  below the mass affluent band for the local cost of living  credit score 768                                                                                                                             
+796b4aed-37f3-453e-a19a-b9b0d90db2a2-GLD_GROC5  Gold          GLD_GROC5   Apex        0.2686  1             lives in Apex (suburban market)       monthly household payment $2,199                           owns the home, 6 year(s) at the address                                                                                                      
+3cd9fc3f-de26-4aa6-b769-933566df46f3-GLD_GROC5  Gold          GLD_GROC5   Apex        0.2686  2             lives in Apex (suburban market)       monthly household payment $2,042                           owns the home, 5 year(s) at the address                                                                                                      
+59829008-c0d4-4559-9a4a-017635fb95e0-PLT_BT12   Platinum      PLT_BT12    Charlotte   0.6746  1             monthly household payment $2,408      credit score 763                                           annual income $140,337                                                                                                                       
+39cf4d78-74eb-4906-9812-406405c61f0f-PLT_BT12   Platinum      PLT_BT12    Charlotte   0.6281  2             credit score 769                      monthly household payment $2,618                           2 earlier card offer(s), 2 of them for this card                                                                                             
+db7afca0-baa4-464c-9862-30e6c81e91db-SIL_BT6    Silver        SIL_BT6     Columbia    0.1467  1             credit score 659                      annual income $101,775                                     monthly household payment $863                                                                                                               
+fb95d0fc-ad72-4d05-924c-de09ccea5031-SIL_BT6    Silver        SIL_BT6     Raleigh     0.1459  2             credit score 658                      annual income $118,196                                     prices have risen in the area: groceries +0.3% and gasoline +6.2% over the last 3 months (South region figures; context, not a proven driver)
+
+## Row filter attached
+table_name          filter_name                          target_columns 
+------------------  -----------------------------------  ---------------
+gold_target_scores  c360_bank.cards.cards_region_filter  campaign_region
+

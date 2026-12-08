@@ -1,0 +1,46 @@
+# Evidence 04: acceptance model and target scores (run 7; run 6 in 04_model_run6.txt)
+# Job cards_daily run 620574022737457, task train_and_score; captured 2026-12-08T14:16Z
+
+## Run summary (task stdout)
+{"task": "train_and_score", "train_rows": 2697154, "test_rows": 132407, "auc_by_offer": {"SIL_BT6": {"model": 0.5546, "model_no_macro": 0.5523, "model_no_cash_flow": 0.5376, "baseline": 0.4811, "n_test": 33449, "accepts_test": 1173}, "GLD_GROC5": {"model": 0.5779, "model_no_macro": 0.579, "model_no_cash_flow": 0.5683, "baseline": 0.4718, "n_test": 46410, "accepts_test": 1716}, "PLT_BT12": {"model": 0.5223, "model_no_macro": 0.5309, "model_no_cash_flow": 0.5085, "baseline": 0.4607, "n_test": 4134, "accepts_test": 122}, "PLT_TE5": {"model": 0.5126, "model_no_macro": 0.5236, "model_no_cash_flow": 0.52, "baseline": 0.5061, "n_test": 4110, "accepts_test": 146}, "CB_ALL3": {"model": 0.5251, "model_no_macro": 0.5289, "model_no_cash_flow": 0.5277, "baseline": 0.4893, "n_test": 44304, "accepts_test": 1477}}, "top20_by_tier": [{"tier": "Silver", "n_test": 33449, "top20_n": 6690, "base_rate": 0.0351, "model_top20_rate": 0.0495, "baseline_top20_rate": 0.0294, "model_no_macro_top20_rate": 0.0487, "ratio_vs_baseline": 1.68}, {"tier": "Gold", "n_test": 46410, "top20_n": 9282, "base_rate": 0.037, "model_top20_rate": 0.0613, "baseline_top20_rate": 0.0332, "model_no_macro_top20_rate": 0.0633, "ratio_vs_baseline": 1.847}, {"tier": "Platinum", "n_test": 8244, "top20_n": 1649, "base_rate": 0.0325, "model_top20_rate": 0.0309, "baseline_top20_rate": 0.0224, "model_no_macro_top20_rate": 0.0334, "ratio_vs_baseline": 1.378}, {"tier": "Cashback", "n_test": 44304, "top20_n": 8861, "base_rate": 0.0333, "model_top20_rate": 0.0415, "baseline_top20_rate": 0.0317, "model_no_macro_top20_rate": 0.0423, "ratio_vs_baseline": 1.31}], "pooled_model_top20_rate": 0.0498, "pooled_baseline_top20_rate": 0.0311, "pooled_ratio": 1.603, "tiers_at_or_above_baseline": 4, "auc_pooled": 0.5532, "auc_pooled_no_macro": 0.5558, "auc_gain_from_prices": -0.0026, "auc_pooled_no_cash_flow": 0.5464, "auc_gain_from_cash_flow": 0.0068, "claims": {"beats_vendor_style_list": true, "cost_of_living_improves_targeting": false, "cash_flow_strain_improves_targeting": false}, "fairness_flags": [{"attribute": "generation", "group_value": "boomer", "n_test_qualified": 13037, "selected_top20": 744, "selection_share": 0.0571, "adverse_impact_ratio": 0.221, "flag_below_0_8": true}, {"attribute": "generation", "group_value": "gen_x", "n_test_qualified": 46233, "selected_top20": 8023, "selection_share": 0.1735, "adverse_impact_ratio": 0.672, "flag_below_0_8": true}, {"attribute": "generation", "group_value": "silent", "n_test_qualified": 5012, "selected_top20": 294, "selection_share": 0.0587, "adverse_impact_ratio": 0.227, "flag_below_0_8": true}, {"attribute": "marital_status", "group_value": "widowed", "n_test_qualified": 4396, "selected_top20": 759, "selection_share": 0.1727, "adverse_impact_ratio": 0.796, "flag_below_0_8": true}], "registered_model": "c360_bank.cards.cards_acceptance_model", "model_version": "12", "eval_run_id": "a79f6ae1d800423caa4e59ee7ebd07b6", "targets_scored": 537777, "top20_targets": 107555, "reason_1_mix": {"city": 215374, "home": 81298, "credit_score": 64302, "cash_flow": 59273, "annual_income": 37017, "avg6_total_balance": 24837, "offer_history": 19805, "monthly_household_pmt": 14269, "tenure": 10483, "cost_of_living": 6333, "house_prices": 2014, "mass_affluent": 1461, "accounts": 683, "employment": 628}, "features": ["annual_income", "credit_score", "monthly_household_pmt", "residence_year", "years_at_residence", "tenure_years", "n_accounts", "has_savings", "has_money_market", "avg6_total_balance", "mass_affluent", "urban_suburban", "low_cost_market", "prior_offers", "prior_same_tier_offers", "neg_net_flow_run_prior", "checking_net_flow_prior", "food_at_home_3m_change", "gasoline_3m_change", "cpi_all_items_yoy", "used_vehicles_yoy", "new_vehicles_yoy", "gasoline_usd_per_gallon", "house_price_yoy", "city", "market_type", "geo_designation", "own_rent_home", "employment_status", "preferred_channel", "campaign_region"]}
+
+## Target list for the next campaign (gold_target_scores)
+card_product  offer_code  targets  top20_targets  avg_score  avg_score_top20  model_version
+------------  ----------  -------  -------------  ---------  ---------------  -------------
+Cashback      CB_ALL3     153795   30759          0.0329     0.0413           12           
+Gold          GLD_GROC5   122352   24470          0.0347     0.0525           12           
+Platinum      PLT_BT12    49455    9540           0.0348     0.0372           12           
+Platinum      PLT_TE5     49455    10242          0.0337     0.0374           12           
+Silver        SIL_BT6     162720   32544          0.0335     0.0456           12           
+
+## Top reason mix (reason_1_code)
+reason_1_code          targets
+---------------------  -------
+city                   215374 
+home                   81298  
+credit_score           64302  
+cash_flow              59273  
+annual_income          37017  
+avg6_total_balance     24837  
+offer_history          19805  
+monthly_household_pmt  14269  
+tenure                 10483  
+cost_of_living         6333   
+house_prices           2014   
+mass_affluent          1461   
+accounts               683    
+employment             628    
+
+## Sample top targets (synthetic customers)
+target_id                                       card_product  offer_code  city           score   rank_in_tier  reason_1                                           reason_2                                                         reason_3                                                       
+----------------------------------------------  ------------  ----------  -------------  ------  ------------  -------------------------------------------------  ---------------------------------------------------------------  ---------------------------------------------------------------
+671485f3-ba71-436c-928f-5e50017d3b4e-CB_ALL3    Cashback      CB_ALL3     Greensboro     0.0793  1             lives in Greensboro (suburban style metro market)  owns the home, 6 year(s) at the address                          checking outflows have exceeded inflows for 2 month(s) in a row
+8291ca8d-09fc-4b6d-9061-616f7c51f86f-GLD_GROC5  Gold          GLD_GROC5   Holly Springs  0.1815  1             lives in Holly Springs (suburban market)           checking outflows have exceeded inflows for 3 month(s) in a row  owns the home, 4 year(s) at the address                        
+468fbce1-83a3-4ee5-94b2-e6368b84f05a-PLT_TE5    Platinum      PLT_TE5     Wilmington     0.0692  1             credit score 756                                   customer for 2 year(s)                                           lives in Wilmington (urban core market)                        
+14a1e800-3df1-450f-a751-082989bb8f4c-SIL_BT6    Silver        SIL_BT6     Holly Springs  0.1234  1             lives in Holly Springs (suburban market)           checking outflows have exceeded inflows for 3 month(s) in a row  20 earlier card offer(s), 8 of them for this card              
+
+## Row filter attached
+table_name          filter_name                          target_columns 
+------------------  -----------------------------------  ---------------
+gold_target_scores  c360_bank.cards.cards_region_filter  campaign_region
+

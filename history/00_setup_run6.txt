@@ -1,0 +1,23 @@
+# Evidence 00: setup and one end-to-end run (run 6)
+# Captured 2026-11-23T20:30Z
+
+## Job cards_setup (regenerated the data)
+run 467716750693044 SUCCESS
+
+## Job cards_daily: one end-to-end run (all tasks)
+run 1032907142700692 SUCCESS start 2026-11-23T20:00:07+00:00 duration_min 19.0
+  land_files               SUCCESS  0.4 min
+  access_policies          SUCCESS  0.2 min
+  pipeline                 SUCCESS  1.2 min
+  views_and_tags           SUCCESS  0.3 min
+  train_and_score          SUCCESS  1.6 min
+  target_scores_policy     SUCCESS  0.1 min
+  explanations             SUCCESS  12.1 min
+  genai_judge              SUCCESS  3.1 min
+  serving_tables           SUCCESS  0.4 min
+  refresh_synced_tables    SUCCESS  1.2 min
+  postgres_setup           SUCCESS  0.8 min
+  reviews_back             SUCCESS  0.6 min
+
+## Schedule
+{'pause_status': 'PAUSED', 'quartz_cron_expression': '0 30 0 * * ?', 'timezone_id': 'America/New_York'}

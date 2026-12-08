@@ -1,0 +1,46 @@
+# Evidence 09: review loop (app -> Lakebase -> Unity Catalog -> Genie), run 6 data
+# Captured 2026-11-23T20:30Z
+
+## 1. Decision recorded in the app
+{
+  "decision_recorded": true,
+  "target_id": "2c474be0-762a-4df2-ae3e-0f6f7bb788a9-GLD_GROC5",
+  "reasons_listed": 3,
+  "history_rows": 1,
+  "latest_decision": "exclude"
+}
+
+## 2. Copied to Unity Catalog (task reviews_back)
+{"task": "reviews_to_uc", "status": "ok", "lakebase_rows": 3, "uc_rows_before": 2, "uc_rows_after": 3, "decisions": {"exclude": 3}}
+
+## 3. In Unity Catalog (earlier rows are from the tests on run 4 and run 5 data)
+## SELECT target_id, campaign_region, card_product, decision, reason, reviewer_key, created_at FROM c36
+target_id                                       campaign_region  card_product  decision  reason                                                    reviewer_key         created_at              
+----------------------------------------------  ---------------  ------------  --------  --------------------------------------------------------  -------------------  ------------------------
+cd84a89a-5bda-4643-91a3-6e732730b2e0-GLD_GROC5  Triangle         Gold          exclude   demo review: already holds a competitor card (synthetic)  reviewer_4541e834e5  2026-11-21T03:51:27.674Z
+db36e813-d572-4bc7-9d10-82d6ea6b9f21-GLD_GROC5  Triangle         Gold          exclude   demo review: already holds a competitor card (synthetic)  reviewer_4541e834e5  2026-11-23T14:51:30.761Z
+2c474be0-762a-4df2-ae3e-0f6f7bb788a9-GLD_GROC5  Triangle         Gold          exclude   demo review: already holds a competitor card (synthetic)  reviewer_4541e834e5  2026-11-23T20:22:46.145Z
+
+## SELECT * FROM c360_bank.cards.v_review_summary
+campaign_region  tier  decision  reviews  last_review_at          
+---------------  ----  --------  -------  ------------------------
+Triangle         Gold  exclude   3        2026-11-23T20:22:46.145Z
+
+
+## 4. Genie
+Genie SQL:
+SELECT
+  `campaign_region`,
+  `tier`,
+  SUM(CASE WHEN `decision` ILIKE '%accept%' THEN `reviews` ELSE 0 END) AS `accept_reviews`,
+  SUM(CASE WHEN `decision` ILIKE '%exclude%' THEN `reviews` ELSE 0 END) AS `exclude_reviews`,
+  SUM(`reviews`) AS `total_reviews`,
+  MAX(`last_review_at`) AS `last_review_at`
+FROM `c360_bank`.`cards`.`v_review_summary`
+WHERE `campaign_region` IS NOT NULL
+  AND `tier` IS NOT NULL
+  AND `decision` IS NOT NULL
+GROUP BY `campaign_region`, `tier`
+ORDER BY `campaign_region`, `tier`
+Genie answer:
+So far, for campaign region **Triangle** and tier **Gold**, reviewers recorded **3 total reviews**: **0 accept reviews** and **3 exclude reviews**. The latest review timestamp for campaign region **Triangle** and tier **Gold** is **2026-11-23 20:22:46 UTC**, so the visible results show reviewers have **only excluded** targets in this region-tier combination so far.
