@@ -1,6 +1,6 @@
 # Credit card adoption by tier: Arkterus Bank (FE Bar prototype)
 
-[YOUR WORDS] One paragraph: the problem, who it is for and what changes. (Draft: Arkterus Bank pays an outside vendor to choose its credit card campaign targets and can only report new cards by city after the fact. This prototype finds, in-house and every morning, which customer cohorts are adopting which card tier, picks the next campaign's targets with reasons, and lets the campaign team review them before offers go out.)
+[YOUR WORDS] One paragraph: the problem, who it is for and what changes. (Draft: Arkterus Bank pays an outside vendor to choose its credit card campaign targets and can only report new cards by city after the fact. This prototype finds, in-house and every morning, which suburban middle class households are under cash-flow strain and which card tier they turn to, picks the next campaign's targets with reasons, and lets the campaign team review them before offers go out.)
 
 All customer data is synthetic. Public price data comes from BLS (CPI, South region), EIA (Lower Atlantic gasoline) and FHFA (metro house price index). No real customers, names or contact details are used anywhere.
 
@@ -8,37 +8,47 @@ All customer data is synthetic. Public price data comes from BLS (CPI, South reg
 
 | Stage | What it does here | Evidence |
 |---|---|---|
-| Lakeflow | Lands the daily customer system (ecif) and campaign system (crm) files and the public price data; joins the two systems through a customer key cross-reference; quarantines bad rows, drops duplicates from a resent file, picks up a late file | `evidence/01_data_generation.txt`, `evidence/02_pipeline.txt` |
-| Unity Catalog | Personas from an entitlement table (D&A analyst, campaign team by region, CDO totals only); masks on address and SSN tokens; region row filters; PII and protected-attribute tags; the model reads a view without age, generation, marital status or gender | `evidence/03_governance.txt`, `evidence/12_access_test.txt` |
-| ML and GenAI | One acceptance model per offer (MLflow, Unity Catalog model `cards_acceptance_model`), judged against a vendor-style rule baseline; plain-English explanations with `ai_query`; an LLM judge; a fairness monitor | `evidence/04_model.txt`, `evidence/05_explanations.txt`, `evidence/10_eval_protocol.txt`, `evidence/11_genai_judge.txt`, `evidence/13_fairness.txt` |
-| Lakebase | Serves the next campaign's target list and stores the campaign team's accept or exclude decisions (Postgres views and row-level security by region); decisions copied back to Unity Catalog nightly | `evidence/06_lakebase.txt`, `evidence/09_review_loop.txt` |
-| Genie | CDO and analyst questions on new cards and penetration by city, tier and cohort, growing cohorts, price trends and review outcomes; 10 benchmark questions | `evidence/07_genie.txt` |
-| App | Streamlit app `cards-campaigns`: new cards by city, growing cohorts, target review with an age-group fairness check, target detail | `evidence/08_app.txt`, `evidence/09_review_loop.txt` |
+| Lakeflow | Lands the daily customer (ecif) and campaign (crm) files and public prices; joins the two systems through a key cross-reference; quarantines bad rows, drops a resent file's duplicates, picks up a late file; counts months of negative checking net flow | `evidence/01`, `02` |
+| Unity Catalog | Personas from an entitlement table (analyst, campaign team by region, CDO totals only); masks, region row filters, PII and protected-attribute tags; the model reads a view without age, generation, marital status or gender | `evidence/03`, `12` |
+| ML and GenAI | One acceptance model per offer (MLflow, UC model `cards_acceptance_model`) against a vendor-style rule list; `ai_query` explanations; an LLM judge; a fairness monitor | `evidence/04`, `05`, `10`, `11`, `13` |
+| Lakebase | Serves the next campaign's targets and stores accept or exclude decisions (Postgres row-level security by region); decisions copied back to UC nightly | `evidence/06`, `09` |
+| Genie | CDO questions on penetration by city, tier and cohort, cash-flow strain, high-acceptance cohorts, prices and review outcomes; 11 benchmark questions | `evidence/07` |
+| App | Streamlit app `cards-campaigns`: new cards by city, growing cohorts, target review with an age-mix check, target detail | `evidence/08`, `09` |
 
-One job, `cards_daily`, runs all 12 tasks in order after the 12:01 am file drop (19 minutes end to end) (schedule 12:30 am America/New_York, paused outside evidence runs): `evidence/00_setup.txt`.
+One job, `cards_daily`, runs all 12 tasks after the 12:01 am file drop (about 20 minutes, serverless; schedule 12:30 am America/New_York, paused outside evidence runs): `evidence/00_setup.txt`.
 
-## Results (judged by `EVAL_PROTOCOL.md`, committed before any data or results)
+## How it was judged
 
-Run 7b is the current design: run 7's design on a refreshed synthetic profile and monthly deposit history (381,012 customers; more suburban customers; part of the cash-flow strain moved later in the year), with card income ranges (Silver $40,000 to $60,000; Gold credit score 650+, $50,000 to $750,000; Platinum $150,000+; Cashback $50,000 to $79,999), offers from January 2022 to October 2026 in 20 calendar-quarter drives (one per drive until a card is accepted), no deposit minimum for any card, a baseline acceptance of about 3%, and one planted cost-of-living pattern (see `DATA_DESIGN.md`). The model is trained on 2022 to 2025 and tested on January to October 2026 for customers it never saw. Runs 1 to 7 are kept.
+`EVAL_PROTOCOL.md` was committed before any data or results: customer and time holdout, a vendor-style baseline, bars for every claim, a fairness monitor and an explanation judge. Every later change is a dated note (`EVAL_PROTOCOL_CHANGES_runs2-6.md`, `EVAL_PROTOCOL_CHANGES_run7.md`) that says whether it came before or after a result. Misses are reported, not tuned away; every earlier run's evidence is in `history/`.
 
-| Question | Run 7b | Across runs | Verdict |
+## Results (run 7b, the current design)
+
+Run 7b: 381,012 synthetic customers; offers January 2022 to October 2026, one per calendar-quarter drive until a card is accepted; card income ranges (Silver $40,000 to $60,000; Gold credit score 650+, $50,000 to $750,000; Platinum $150,000+; Cashback $50,000 to $79,999); baseline acceptance about 3%; one planted cost-of-living pattern (`DATA_DESIGN.md`). Trained on 2022 to 2025; tested on January to October 2026 for customers the model never saw.
+
+| Question (bar) | Run 7b | Earlier runs | Verdict |
 |---|---|---|---|
-| Do in-house targets beat a vendor-style rule list? (bar 1.2x, 3 of 4 tiers) | 1.85x pooled (top 20%: 5.8% vs 3.1%), 2 of 4 tiers: Gold 2.13x, Cashback 1.82x, Silver 0.92x, Platinum 0.80x | Met in runs 1 to 7 (run 7: 1.60x, 4 of 4) | Not met in run 7b: Silver and Platinum carry no planted signal and are small test sets under the new income ranges |
-| Does public price data improve targeting? (bar +0.01 ROC AUC) | -0.0022 | Met in 2 of 8 runs | Not shown |
-| Follow-up added after the run 7 result: does checking cash-flow strain improve targeting? (bar +0.01 ROC AUC) | +0.0060 | Run 7: +0.0068 | Not met (positive, below the bar) |
-| Follow-up added after the run 7 result: do suburban middle class households (Millennials and Gen X, medium and high income, Suburban, Urban/Suburban, Small City) accept Gold groceries more after 3 months of negative checking net flow? (bar 1.5x the 0-month rate in 2026) | 2.22x (7.1% vs 3.2%) | Run 7: 2.45x | Met. The pattern is planted in the synthetic data; this shows it reaches the governed tables |
-| Which cohorts grow above 10% a year in both 2025 vs 2024 and January to October 2026 vs 2025? (a 5% growth bar was set after the run 7 result and withdrawn, see `EVAL_PROTOCOL.md`) | 5 of 118 cohorts with enough volume | Run 7: 13; run 6: 6 | Met for 5 |
-| High-acceptance marker: which cohorts (generation x geo x income band x credit tier x card) accept at 5% or more over January 2022 to October 2026? (at least 200 offers; reported, not a claim) | 7 of 334, led by Millennial, medium income, Prime Gold in Suburban (5.7%), Urban/Suburban (5.7%) and Small City (5.5%) | Run 7b only | The planted cohort appears; Gen X and high income stay below 5% |
-| Are the explanations grounded, free of protected attributes and relevant? (bar 95% each) | 99%, 97.5%, 100% | Met since the fourth judge run | Met |
-| Fairness monitor (adverse impact ratio, flag below 0.8) | Silent 0.24, Boomers 0.28, Gen X 0.76 | Age skew in every run | Flagged and shown on the review screen; not adjusted by age. The planted pattern is age-defined, and the model reaches it through cash flow, income and place |
+| Do in-house targets beat a vendor-style list? (1.2x, 3 of 4 tiers) | 1.85x pooled; Gold 2.13x, Cashback 1.82x, Silver 0.92x, Platinum 0.80x | Met in runs 1 to 7 (run 7: 1.60x, 4 of 4) | Not met: Silver and Platinum carry no planted signal and are small test sets |
+| Does public price data improve targeting? (+0.01 AUC) | -0.0022 | Met in 2 of 8 runs | Not met |
+| Follow-up, added after the run 7 result: does cash-flow strain improve targeting? (+0.01 AUC) | +0.0060 | Run 7: +0.0068 | Not met (positive) |
+| Follow-up, added after the run 7 result: suburban middle class Gold groceries acceptance, 3 vs 0 months of negative checking net flow, 2026 (1.5x) | 2.22x (7.1% vs 3.2%) | Run 7: 2.45x | Met; the pattern is planted, so this shows it reaches the governed tables |
+| Cohorts growing above 10% a year, 2025 vs 2024 and Jan-Oct 2026 vs 2025 (200 offers per period) | 5 of 118 | Run 7: 13 | Met for 5 (a 5% growth bar was set after a result and withdrawn) |
+| High-acceptance marker: cohorts (generation x geo x income x credit tier x card) at 5% or more, 2022 to Oct 2026 (200 offers; reported) | 7 of 334, led by Millennial, medium income, Prime Gold in Suburban, Urban/Suburban and Small City (5.5% to 5.7%) | Run 7b only | The planted cohort appears |
+| Explanations grounded, free of protected attributes, relevant (95% each) | 99%, 97.5%, 100% | Met since the fourth judge run | Met |
+| Fairness monitor (adverse impact ratio, flag below 0.8) | Silent 0.24, Boomers 0.28, Gen X 0.76 | Age skew in every run | Flagged on the review screen; the planted pattern is age-defined and the model reaches it through cash flow, income and place |
 
-What the data shows directly (pipeline and Genie, not a model claim): for suburban middle class households, Gold groceries acceptance rises with months of negative checking net flow, highest at 3 months, and rises each year; for everyone else it stays near 3% whatever the strain (`evidence/02_pipeline.txt`, `evidence/10_eval_protocol.txt`).
+## Key decisions (details in `DECISIONS.md`)
 
-Every run and every change is kept: earlier runs are in `history/` (moved from `evidence/archive/` on 2026-12-08) (`*_run1..4.txt`, `*_run6.txt`, `*_run7a.txt`, `*_final_before_715.txt`, `10_eval_protocol_run7_initial.txt`), the dated change notes in `EVAL_PROTOCOL.md`, git history and `BUILD_LOG.md`.
+[YOUR WORDS] Rewrite these in your own words.
+
+- Success metric: Card Product Penetration Rate by Tier = accepted offers / qualified customers targeted.
+- Story: strained suburban middle class households choose essentials (groceries, everyday cashback, balance transfers) over travel; measured by months in a row of negative checking net flow.
+- Fair lending: protected attributes are tagged and never model inputs; used only for the fairness monitor; a person reviews every list.
+- Lakebase holds the operational review loop (targets out, decisions back), not reporting.
+- Report misses: the vendor-list result in run 7b is reported, and nothing was changed in response.
 
 ## Data
 
-How the synthetic dataset is built is in `DATA_DESIGN.md`: an authored synthetic customer profile (175,885 customers in North Carolina and South Carolina) plus 6,250 added and about 80 adjusted synthetic customers, all flagged in the data (`record_origin`), with the planted adoption patterns and data problems the pipeline must handle.
+`DATA_DESIGN.md`: an authored synthetic profile and monthly deposit history (381,012 customers in North Carolina and South Carolina, January 2021 to October 2026), the card rules, the planted cash-flow strain pattern and the data problems the pipeline must handle.
 
 ## How to run
 
@@ -53,12 +63,12 @@ databricks bundle run cards_daily --profile <profile>       # land files, govern
 databricks bundle run cards_app --profile <profile>
 ```
 
-The generator reads an authored synthetic profile file from the `seed` volume (`seed/source/customer_profile.csv`) and the public price CSVs in `data/public/` (download script: `tools/download_public_data.py`). The access test (`tools/access_test.py`), app test (`tools/test_app.py`) and Genie evidence (`tools/genie_evidence.py`) run from a laptop with the CLI profile.
+The generator reads the authored synthetic profile and monthly history (parquet) from the `seed` volume (`seed/source/profile_20261208/`) and the public price CSVs in `data/public/` (`tools/download_public_data.py`). The access test, app test and Genie evidence tools in `tools/` run from a laptop with the CLI profile.
 
 ## Limits
 
-[YOUR WORDS] What this prototype does not prove. (Draft: synthetic data with planted patterns, so the results show the platform can detect and act on such patterns, not that they exist in a real bank; customer profile attributes are a single snapshot; public price indexes are regional, so city differences come only from house prices; the cost-of-living test pools all offers, so effects confined to one segment barely move it; no credit decisioning, pricing or real campaign sending; no comparison with a real vendor's list.)
+[YOUR WORDS] What this prototype does not prove. (Draft: synthetic data with planted patterns, so the results show the platform can carry such a pattern from raw files to a reviewed offer, not that it exists in a real bank; the model did not beat the vendor-style list in Silver or Platinum; public price indexes are regional; no credit decisioning, pricing or real campaign sending; no comparison with a real vendor's list.)
 
 ## Repository
 
-`FEBAR_CONTEXT.md` (rules), `USE_CASE.md`, `BUILD_PLAN.md`, `EVAL_PROTOCOL.md`, `DATA_DESIGN.md`, `DECISIONS.md`, `BUILD_LOG.md`, `databricks.yml`, `resources/`, `src/` (data, pipeline, governance, ai, serve, genie, app), `tools/`, `evidence/`.
+Rules `FEBAR_CONTEXT.md`; `USE_CASE.md`, `BUILD_PLAN.md`, `DECISIONS.md`, `DATA_DESIGN.md`; protocol `EVAL_PROTOCOL.md` plus `EVAL_PROTOCOL_CHANGES_*.md`; build log `BUILD_LOG.md` plus `BUILD_LOG_*.md`; bundle `databricks.yml`, `resources/`; code `src/` (data, pipeline, governance, ai, serve, genie, app), `tools/`; current evidence `evidence/`; earlier runs and full outputs `history/`; deck spec `deck/`.
