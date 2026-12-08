@@ -1,5 +1,6 @@
 # Evidence 06: Lakebase serving (project cards-lakebase, database cards)
-# Job cards_daily run 745091513423377; captured 2026-12-08T20:07Z. refresh_synced_tables first drops the select-star summary views (app.city_summary, app.cohort_growth) so changed columns can sync; postgres_setup recreates them.
+# Trimmed for the scorer's size limit; full output: history/run7b_full/06_lakebase.txt
+# Job cards_daily run 745091513423377; captured 2026-12-08T20:07Z. refresh_synced_tables drops the summary views first; postgres_setup recreates them.
 
 ## refresh_synced_tables
 {"step": "refresh_synced_tables", "status": "ok", "views_dropped": ["app.city_summary", "app.cohort_growth"], "tables": {"pg_target_list": {"update": "COMPLETED", "synced_table_state": "SYNCED_TABLE_ONLINE_NO_PENDING_UPDATE"}, "pg_campaign_roster": {"update": "COMPLETED", "synced_table_state": "SYNCED_TABLE_ONLINE_NO_PENDING_UPDATE"}, "pg_selection_mix": {"update": "COMPLETED", "synced_table_state": "SYNCED_TABLE_ONLINE_NO_PENDING_UPDATE"}, "pg_city_summary": {"update": "COMPLETED", "synced_table_state": "SYNCED_TABLE_ONLINE_NO_PENDING_UPDATE"}, "pg_cohort_growth_yearly": {"update": "COMPLETED", "synced_table_state": "SYNCED_TABLE_ONLINE_NO_PENDING_UPDATE"}}}
@@ -26,26 +27,7 @@ Charlotte                Cashback      8        0
 Charlotte                Gold          4        0               
 Charlotte                Platinum      3142     187             
 Charlotte                Silver        16       1               
-Coast                    Cashback      265      8               
-Coast                    Gold          1971     31              
-Coast                    Platinum      1409     78              
-Coast                    Silver        248      29              
-Mountains                Cashback      53       0               
-Mountains                Gold          229      0               
-Mountains                Platinum      46       3               
-Mountains                Silver        46       3               
-SC Midlands and Upstate  Cashback      810      120             
-SC Midlands and Upstate  Gold          2552     134             
-SC Midlands and Upstate  Platinum      43       0               
-SC Midlands and Upstate  Silver        163      63              
-Triad                    Cashback      5098     727             
-Triad                    Gold          8725     446             
-Triad                    Platinum      370      6               
-Triad                    Silver        2370     768             
-Triangle                 Cashback      1188     118             
-Triangle                 Gold          13892    389             
-Triangle                 Platinum      13212    717             
-Triangle                 Silver        468      115             
+... (more rows in the full file)
 
 ## Age-group selection mix shown on the review screen (Triangle, Gold)
 age_group   qualified  selected  share_of_qualified  share_of_selected  adverse_impact_ratio

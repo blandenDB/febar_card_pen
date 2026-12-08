@@ -1,0 +1,141 @@
+# Evidence 07: Genie space (CDO and Data & Analytics) and benchmark evaluations
+# Captured 2026-12-08T20:09:40Z by tools/genie_evidence.py
+
+Genie space 01f1e55c4c5d176cb2dc15ceb85022f1: tables c360_bank.cards.v_cash_flow_strain, c360_bank.cards.v_cdo_summary, c360_bank.cards.v_cohort_acceptance, c360_bank.cards.v_cohort_growth, c360_bank.cards.v_price_trends, c360_bank.cards.v_review_summary; 10 sample questions, 4 example SQLs, 11 benchmark questions. Bar: 8 of 10 correct.
+
+## Benchmark evaluation runs (oldest first)
+01f1e55c52a51e49998b215082ec860b  2026-11-21T03:33:31Z  DONE  correct 10/10  needs_review 0
+01f1e74d99481a1985bc2901f900ff09  2026-11-23T14:53:09Z  DONE  correct 10/10  needs_review 0
+01f1e77bedb41cc4ad2838df43b9d60c  2026-11-23T20:24:48Z  DONE  correct 10/10  needs_review 0
+01f1e77c66e013f29985899f4967a28f  2026-11-23T20:28:11Z  DONE  correct 10/10  needs_review 0
+01f1f31292ea1561a4dbf952da6bee55  2026-12-08T14:20:52Z  DONE  correct 10/10  needs_review 0
+01f1f3145de91aa9a2bfb836d53fcbe6  2026-12-08T14:33:42Z  DONE  correct 10/10  needs_review 0
+01f1f341f8e915e8ad7dbaa29eb23e8c  2026-12-08T20:00:09Z  DONE  correct 7/10  needs_review 1
+01f1f342683a170f948b1bb5e04c086d  2026-12-08T20:03:16Z  DONE  correct 11/11  needs_review 0
+
+## Latest run 01f1f342683a170f948b1bb5e04c086d: per question
+
+Q: How many cohorts are growing above 10% a year?
+assessment: GOOD 
+Genie SQL:
+SELECT COUNT(*) AS growing_cohorts_above_10pct
+FROM `c360_bank`.`cards`.`v_cohort_growth`
+WHERE `growing_above_10pct` = true
+
+Q: What is the penetration rate by generation across all tiers?
+assessment: GOOD 
+Genie SQL:
+SELECT
+  `generation`,
+  SUM(`qualified_targeted`) AS `qualified_targeted`,
+  SUM(`new_cards`) AS `new_cards`,
+  ROUND(try_divide(SUM(`new_cards`),SUM(`qualified_targeted`)), 4) AS `penetration_rate`
+FROM `c360_bank`.`cards`.`v_cdo_summary`
+WHERE `generation` IS NOT NULL
+GROUP BY `generation`
+ORDER BY `generation`
+
+Q: Which 5 cities had the most new cards?
+assessment: GOOD 
+Genie SQL:
+WITH `city_cards` AS (
+  SELECT
+    `city`,
+    SUM(`new_cards`) AS `new_cards`
+  FROM `c360_bank`.`cards`.`v_cdo_summary`
+  WHERE `city` IS NOT NULL
+  GROUP BY `city`
+), `ranked_cities` AS (
+  SELECT
+    `city`,
+    `new_cards`,
+    RANK() OVER (ORDER BY `new_cards` DESC) AS `city_rank`
+  FROM `city_cards`
+)
+SELECT
+  `city`,
+  `new_cards`
+FROM `ranked_cities`
+WHERE `city_rank` <= 5
+ORDER BY `new_cards` DESC, `city` ASC
+
+Q: What is the penetration rate for mass affluent customers compared with other customers?
+assessment: GOOD 
+Genie SQL:
+SELECT
+  `mass_affluent`,
+  SUM(`qualified_targeted`) AS `qualified_targeted`,
+  SUM(`new_cards`) AS `new_cards`,
+  ROUND(try_divide(SUM(`new_cards`),SUM(`qualified_targeted`)), 4) AS `penetration_rate`
+FROM `c360_bank`.`cards`.`v_cdo_summary`
+WHERE `mass_affluent` IS NOT NULL
+GROUP BY `mass_affluent`
+ORDER BY `mass_affluent`
+
+Q: How many new cards were issued in total?
+assessment: GOOD 
+Genie SQL:
+SELECT SUM(`new_cards`) AS `total_new_cards`
+FROM `c360_bank`.`cards`.`v_cdo_summary`
+
+Q: What is the Card Product Penetration Rate by campaign year?
+assessment: GOOD 
+Genie SQL:
+SELECT
+  `campaign_year`,
+  SUM(`qualified_targeted`) AS `qualified_targeted`,
+  SUM(`new_cards`) AS `new_cards`,
+  ROUND(try_divide(SUM(`new_cards`),SUM(`qualified_targeted`)), 4) AS `penetration_rate`
+FROM `c360_bank`.`cards`.`v_cdo_summary`
+WHERE `campaign_year` IS NOT NULL
+GROUP BY `campaign_year`
+ORDER BY `campaign_year`
+
+Q: Which tiers have cohorts accepting at 5% or more, and how many in each?
+assessment: GOOD 
+Genie SQL:
+SELECT
+  `tier`,
+  COUNT(*) AS `cohort_count`
+FROM `c360_bank`.`cards`.`v_cohort_acceptance`
+WHERE `accepting_5pct_or_more` = TRUE
+  AND `tier` IS NOT NULL
+GROUP BY `tier`
+ORDER BY `cohort_count` DESC, `tier`
+
+Q: What is the Card Product Penetration Rate by tier?
+assessment: GOOD 
+Genie SQL:
+SELECT `tier`, SUM(`qualified_targeted`) AS `qualified_targeted`, SUM(`new_cards`) AS `new_cards`, ROUND(try_divide(SUM(`new_cards`),SUM(`qualified_targeted`)), 4) AS `penetration_rate`
+FROM `c360_bank`.`cards`.`v_cdo_summary`
+WHERE `tier` IS NOT NULL
+GROUP BY `tier`
+ORDER BY `tier`
+
+Q: How many new cards were issued in each month of 2026?
+assessment: GOOD 
+Genie SQL:
+SELECT `month`, SUM(`new_cards`) AS `new_cards`
+FROM `c360_bank`.`cards`.`v_cdo_summary`
+WHERE `month` IS NOT NULL
+  AND YEAR(`month`) = 2026
+GROUP BY `month`
+ORDER BY `month`
+
+Q: How many cohorts are accepting at 5% or more?
+assessment: GOOD 
+Genie SQL:
+SELECT COUNT(*) AS `cohorts_accepting_5pct_or_more`
+FROM `c360_bank`.`cards`.`v_cohort_acceptance`
+WHERE `accepting_5pct_or_more` = TRUE
+
+Q: What is the Gold penetration rate in Apex?
+assessment: GOOD 
+Genie SQL:
+SELECT
+  SUM(v_cdo_summary.qualified_targeted) AS qualified_targeted,
+  SUM(v_cdo_summary.new_cards) AS new_cards,
+  ROUND(try_divide(SUM(v_cdo_summary.new_cards), SUM(v_cdo_summary.qualified_targeted)), 4) AS penetration_rate
+FROM c360_bank.cards.v_cdo_summary
+WHERE v_cdo_summary.tier = 'Gold'
+  AND v_cdo_summary.city = 'Apex'

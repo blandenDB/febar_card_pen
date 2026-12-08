@@ -34,7 +34,7 @@ Run 7b is the current design: run 7's design on a refreshed synthetic profile an
 
 What the data shows directly (pipeline and Genie, not a model claim): for suburban middle class households, Gold groceries acceptance rises with months of negative checking net flow, highest at 3 months, and rises each year; for everyone else it stays near 3% whatever the strain (`evidence/02_pipeline.txt`, `evidence/10_eval_protocol.txt`).
 
-Every run and every change is kept: earlier runs are in `evidence/archive/` (`*_run1..4.txt`, `*_run6.txt`, `*_run7a.txt`, `*_final_before_715.txt`, `10_eval_protocol_run7_initial.txt`), the dated change notes in `EVAL_PROTOCOL.md`, git history and `BUILD_LOG.md`.
+Every run and every change is kept: earlier runs are in `history/` (moved from `evidence/archive/` on 2026-12-08) (`*_run1..4.txt`, `*_run6.txt`, `*_run7a.txt`, `*_final_before_715.txt`, `10_eval_protocol_run7_initial.txt`), the dated change notes in `EVAL_PROTOCOL.md`, git history and `BUILD_LOG.md`.
 
 ## Data
 

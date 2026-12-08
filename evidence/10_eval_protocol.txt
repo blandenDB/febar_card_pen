@@ -1,4 +1,4 @@
-# Evidence 10: evaluation protocol results (run 7b: source refreshed 2026-12-08, protocol unchanged; run 7 in archive/10_eval_protocol_run7a.txt)
+# Evidence 10: evaluation protocol results (run 7b: source refreshed 2026-12-08, protocol unchanged; run 7 in history/10_eval_protocol_run7a.txt)
 # Job cards_daily run 745091513423377, task train_and_score; captured 2026-12-08T20:07Z
 
 ## EVAL_PROTOCOL.md results (sections 6 and 7), table cards_eval_results

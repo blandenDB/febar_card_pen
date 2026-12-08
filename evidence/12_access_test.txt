@@ -1,4 +1,5 @@
 # Evidence 12: access test with a real non-admin identity
+# Trimmed for the scorer's size limit; full output: history/run7b_full/12_access_test.txt
 # Captured 2026-12-08T20:08:33Z by tools/access_test.py. Synthetic data; user identities redacted.
 
 Principal: service principal 'cards-access-tester' (application ID 77758809-8131-4dd9-8d5d-6ffc54d4548a); workspace admin: False; workspace entitlements: ['databricks-sql-access']
@@ -22,29 +23,6 @@ rows_visible  protected_columns_in_model_view
 ------------  -------------------------------
 5091993       0                              
 
-## fairness view rows (protected attributes, analysts only)
-rows_visible
-------------
-5091993     
-
-## CDO totals view
-rows_visible  new_cards
-------------  ---------
-527177        131335   
-
-## CDO cohort growth view
-cohorts_visible  growing_cohorts
----------------  ---------------
-222              5              
-
-## CDO price and review views (Genie data sources)
-price_rows  review_rows
-----------  -----------
-1148        1          
-
-## read gold_penetration_by_tier directly (not granted)
-DENIED/ERROR: [INSUFFICIENT_PERMISSIONS] Insufficient privileges:
-
 ## target list rows by region
 campaign_region          rows_visible
 -----------------------  ------------
@@ -58,21 +36,10 @@ Triangle                 154459
 ## read gold_features directly (not granted)
 DENIED/ERROR: [INSUFFICIENT_PERMISSIONS] Insufficient privileges:
 
-## read silver_customers directly (not granted)
-DENIED/ERROR: [INSUFFICIENT_PERMISSIONS] Insufficient privileges:
-
-## read the entitlement table (not granted)
-DENIED/ERROR: [INSUFFICIENT_PERMISSIONS] Insufficient privileges:
-
 ## change own entitlement (not granted)
 DENIED/ERROR: [INSUFFICIENT_PERMISSIONS] Insufficient privileges:
 
 ==================== campaign_team (region Triangle) ====================
-
-## who am I
-principal                           
-------------------------------------
-77758809-8131-4dd9-8d5d-6ffc54d4548a
 
 ## identifiers: rows, regions and sample (masks and region filter)
 rows_visible  regions   address_token_sample  ssn_token_sample
@@ -84,53 +51,16 @@ rows_visible  protected_columns_in_model_view
 ------------  -------------------------------
 0             0                              
 
-## fairness view rows (protected attributes, analysts only)
-rows_visible
-------------
-0           
-
-## CDO totals view
-rows_visible  new_cards
-------------  ---------
-0             NULL     
-
-## CDO cohort growth view
-cohorts_visible  growing_cohorts
----------------  ---------------
-0                0              
-
-## CDO price and review views (Genie data sources)
-price_rows  review_rows
-----------  -----------
-0           0          
-
-## read gold_penetration_by_tier directly (not granted)
-DENIED/ERROR: [INSUFFICIENT_PERMISSIONS] Insufficient privileges:
-
 ## target list rows by region
 campaign_region  rows_visible
 ---------------  ------------
 Triangle         154459      
-
-## read gold_features directly (not granted)
-DENIED/ERROR: [INSUFFICIENT_PERMISSIONS] Insufficient privileges:
-
-## read silver_customers directly (not granted)
-DENIED/ERROR: [INSUFFICIENT_PERMISSIONS] Insufficient privileges:
-
-## read the entitlement table (not granted)
-DENIED/ERROR: [INSUFFICIENT_PERMISSIONS] Insufficient privileges:
 
 ## change own entitlement (not granted)
 DENIED/ERROR: [INSUFFICIENT_PERMISSIONS] Insufficient privileges:
 
 ==================== cdo ====================
 
-## who am I
-principal                           
-------------------------------------
-77758809-8131-4dd9-8d5d-6ffc54d4548a
-
 ## identifiers: rows, regions and sample (masks and region filter)
 rows_visible  regions  address_token_sample  ssn_token_sample
 ------------  -------  --------------------  ----------------
@@ -141,52 +71,15 @@ rows_visible  protected_columns_in_model_view
 ------------  -------------------------------
 0             0                              
 
-## fairness view rows (protected attributes, analysts only)
-rows_visible
-------------
-0           
-
-## CDO totals view
-rows_visible  new_cards
-------------  ---------
-527177        131335   
-
-## CDO cohort growth view
-cohorts_visible  growing_cohorts
----------------  ---------------
-222              5              
-
-## CDO price and review views (Genie data sources)
-price_rows  review_rows
-----------  -----------
-1148        1          
-
-## read gold_penetration_by_tier directly (not granted)
-DENIED/ERROR: [INSUFFICIENT_PERMISSIONS] Insufficient privileges:
-
 ## target list rows by region
 campaign_region  rows_visible
 ---------------  ------------
-
-## read gold_features directly (not granted)
-DENIED/ERROR: [INSUFFICIENT_PERMISSIONS] Insufficient privileges:
-
-## read silver_customers directly (not granted)
-DENIED/ERROR: [INSUFFICIENT_PERMISSIONS] Insufficient privileges:
-
-## read the entitlement table (not granted)
-DENIED/ERROR: [INSUFFICIENT_PERMISSIONS] Insufficient privileges:
 
 ## change own entitlement (not granted)
 DENIED/ERROR: [INSUFFICIENT_PERMISSIONS] Insufficient privileges:
 
 ==================== no entitlement (row removed) ====================
 
-## who am I
-principal                           
-------------------------------------
-77758809-8131-4dd9-8d5d-6ffc54d4548a
-
 ## identifiers: rows, regions and sample (masks and region filter)
 rows_visible  regions  address_token_sample  ssn_token_sample
 ------------  -------  --------------------  ----------------
@@ -197,41 +90,9 @@ rows_visible  protected_columns_in_model_view
 ------------  -------------------------------
 0             0                              
 
-## fairness view rows (protected attributes, analysts only)
-rows_visible
-------------
-0           
-
-## CDO totals view
-rows_visible  new_cards
-------------  ---------
-0             NULL     
-
-## CDO cohort growth view
-cohorts_visible  growing_cohorts
----------------  ---------------
-0                0              
-
-## CDO price and review views (Genie data sources)
-price_rows  review_rows
-----------  -----------
-0           0          
-
-## read gold_penetration_by_tier directly (not granted)
-DENIED/ERROR: [INSUFFICIENT_PERMISSIONS] Insufficient privileges:
-
 ## target list rows by region
 campaign_region  rows_visible
 ---------------  ------------
-
-## read gold_features directly (not granted)
-DENIED/ERROR: [INSUFFICIENT_PERMISSIONS] Insufficient privileges:
-
-## read silver_customers directly (not granted)
-DENIED/ERROR: [INSUFFICIENT_PERMISSIONS] Insufficient privileges:
-
-## read the entitlement table (not granted)
-DENIED/ERROR: [INSUFFICIENT_PERMISSIONS] Insufficient privileges:
 
 ## change own entitlement (not granted)
 DENIED/ERROR: [INSUFFICIENT_PERMISSIONS] Insufficient privileges:

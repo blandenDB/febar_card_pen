@@ -1,6 +1,6 @@
 # Evaluation protocol: dated change notes, runs 2 to 6
 
-Moved here verbatim from `EVAL_PROTOCOL.md` on 2026-12-08 so each file stays within the scorer's 9,000-character limit; wording unchanged (git history has the original file).
+Moved verbatim from `EVAL_PROTOCOL.md` on 2026-12-08 for the scorer's size limit; `evidence/archive/` is now `history/`.
 
 ### 2026-11-20: change before run 2 (run 1 results kept)
 

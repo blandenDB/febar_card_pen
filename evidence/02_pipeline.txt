@@ -1,4 +1,5 @@
 # Evidence 02: Lakeflow pipeline cards_pipeline (run 7b data)
+# Trimmed for the scorer's size limit; full output: history/run7b_full/02_pipeline.txt
 # Full refresh update 4161f05f-015d-4b86-b7f7-f5df0995738a, then job cards_daily run 745091513423377; captured 2026-12-08T20:07Z
 
 ## Row counts by layer
@@ -42,34 +43,6 @@ solicitation_files  min_rows_per_file  rescued_rows  unmatched_pct
 ------------------  -----------------  ------------  -------------
 59                  71484              0             0.98         
 
-## Cleanup: city spelling and Chapel Hill payment fill
-city_as_received  city           n    
-----------------  -------------  -----
-Winston-Salem     Winston-Salem  33647
-
-## SELECT employment_status, count(*) filled, min(monthly_household_pmt) low, percentile_approx(monthly
-employment_status  filled  low      median   high   
------------------  ------  -------  -------  -------
-employed           1755    1340.81  1678.22  2010.88
-retired            49      1292.40  1645.37  1913.09
-self_employed      416     1446.23  1772.97  2163.09
-student            5512    652.98   819.91   979.40 
-
-## Customers by record origin
-record_origin  n     
--------------  ------
-source         380972
-
-## Public price data: interpolated month and coverage
-first_month  last_month  metros  interpolated_months  interpolated_month
------------  ----------  ------  -------------------  ------------------
-2019-01-01   2026-10-01  14      1.0                  2025-10-01        
-
-## Qualified solicitations and acceptance (metric inputs)
-solicitations  qualified  acceptance_all  penetration_rate_qualified
--------------  ---------  --------------  --------------------------
-5091993        3700826    0.0343          0.0355                    
-
 ## Card Product Penetration Rate by Tier (accepted / qualified targeted)
 tier      qualified_targeted  accepted  penetration_rate
 --------  ------------------  --------  ----------------
@@ -94,34 +67,7 @@ planted_unmapped_xref  quarantined_unmapped_xref_customers  planted_bad_credit_s
 3710                   3700                                 40                         40                     5091993                5091993                 5091993             
 
 
-## Cost-of-living cohort (run 7: Millennial and Gen X, medium and high income, Prime and Near Prime, Suburban / Urban-Suburban / Small City): Gold qualified acceptance by months of negative checking net flow and year
-year  strain_months  n       acceptance
-----  -------------  ------  ----------
-2022  0              110018  0.0336    
-2022  1              54531   0.0463    
-2022  2              29533   0.061     
-2022  3              14730   0.0642    
-2022  4+             10983   0.0511    
-2023  0              96083   0.0337    
-2023  1              47039   0.0521    
-2023  2              25452   0.0708    
-2023  3              12702   0.0822    
-2023  4+             9818    0.0654    
-2024  0              84004   0.0335    
-2024  1              40253   0.0551    
-2024  2              21685   0.0785    
-2024  3              10579   0.0908    
-2024  4+             7853    0.0619    
-2025  0              72471   0.0334    
-2025  1              34918   0.0603    
-2025  2              18418   0.0835    
-2025  3              9009    0.1171    
-2025  4+             6413    0.0706    
-2026  0              59388   0.0336    
-2026  1              31539   0.0628    
-2026  2              16521   0.0945    
-2026  3              7079    0.125     
-2026  4+             5580    0.0704    
+## Cost-of-living cohort by months of strain and year: see 10_eval_protocol.txt (same table) and the full file
 
 ## Same cohort, 3 months of strain: recent movers (in the home since 2020) versus others, Gold groceries, by year
 year  moved_since_2020  n     acceptance
@@ -150,43 +96,9 @@ GLD_GROC5   2023  191094  0.048
 GLD_GROC5   2024  164374  0.0498    
 GLD_GROC5   2025  141229  0.0536    
 GLD_GROC5   2026  120107  0.0567    
-PLT_BT12    2022  6160    0.0362    
-PLT_BT12    2023  5458    0.0335    
-PLT_BT12    2024  5103    0.0333    
-PLT_BT12    2025  4438    0.0297    
-PLT_BT12    2026  4048    0.0358    
 PLT_TE5     2022  6064    0.03      
 PLT_TE5     2023  5533    0.0235    
 PLT_TE5     2024  4899    0.0274    
 PLT_TE5     2025  4444    0.0205    
 PLT_TE5     2026  4008    0.0207    
-SIL_BT6     2022  6424    0.0428    
-SIL_BT6     2023  5596    0.0429    
-SIL_BT6     2024  4608    0.0432    
-SIL_BT6     2025  3878    0.048     
-SIL_BT6     2026  3302    0.0521    
-
-## Gold groceries, 3 months of strain, 2026, same groups: acceptance by geo designation
-geo_designation  n     acceptance
----------------  ----  ----------
-College Town     25    0.04      
-Exurban          233   0.0687    
-Resort/Coastal   195   0.0769    
-Small City       1342  0.1319    
-Suburban         3515  0.1206    
-Urban Core       2828  0.0286    
-Urban/Suburban   2222  0.1278    
-
-## Everyone else (outside the cohort): qualified acceptance by card
-card_product  n        acceptance
-------------  -------  ----------
-Cashback      229672   0.0293    
-Gold          1790907  0.0299    
-Platinum      309932   0.0354    
-Silver        200167   0.0296    
-
-## Offers per customer (one per drive until a card is accepted)
-customers  offers   offers_per_customer  max_offers
----------  -------  -------------------  ----------
-376075     5091993  13.5                 20        
 
