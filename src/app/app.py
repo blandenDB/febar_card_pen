@@ -217,10 +217,8 @@ if page == "New Cards by City":
     g = g[g.new_cards > 0]
     g["group"] = g.cohort_generation.map(GEN) + ": " + g.income_band.map(INCOME)
     with box():
-        header(f"Who Took {tier_sel or 'the Cards'}: {city_sel or 'All Cities'}",
-               "Each cell: new cards · penetration rate; ice blue = fewest new cards, blood red = most. Groups are shown for reporting only; targeting never uses age, "
-               "generation, marital status or gender.")
-        # Heat map: generation x income class; color = new cards (one hue, light to dark), labels = new cards and rate.
+        header(f"Who Took {tier_sel or 'the Cards'}: {city_sel or 'All Cities'}")
+        # Heat map: generation x income class; color = new cards (ice blue to blood red), labels = new cards and rate.
         g["gen"] = g.cohort_generation.map(GEN)
         g["income"] = g.income_band.map(INCOME)
         g["cell"] = g.new_cards.map("{:,.0f}".format) + " · " + g.rate.map(pct)
@@ -302,10 +300,7 @@ elif page == "High-Acceptance Cohorts":
     elif card != "All Cards":
         cq = cq[cq.tier == card]
     with box():
-        header(f"Qualified Acceptance by Quarter: {row.cohort.split(':')[0]}",
-               ("" if cohort_sel else "Showing the largest cohort; click a bar above to switch. ")
-               + f"{offer if offer != 'All Offers' else ('Every ' + card + ' offer' if card != 'All Cards' else 'Every offer')}. "
-               "2026 Q4 is October only; quarters with fewer than 50 qualified offers are left out.")
+        header(f"Qualified Acceptance by Quarter: {row.cohort.split(':')[0]}")
         st.markdown(f"<span class='pill'>{row.tier}: {row.acceptance_rate:.2%} Acceptance</span>"
                     f"<span class='pill'>{int(row.qualified_offers):,} Qualified Offers</span>"
                     f"<span class='pill'>{int(row.new_cards):,} New Cards</span>", unsafe_allow_html=True)
