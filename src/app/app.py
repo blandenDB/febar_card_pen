@@ -22,16 +22,20 @@ INCOME = {"low": "Lower Income", "medium": "Middle Class", "high": "High Income"
 CREDIT = {"subprime": "Subprime", "near_prime": "Near Prime", "prime": "Prime", "super_prime": "Super Prime"}
 # Categorical colors in fixed order (validated: adjacent CVD and normal-vision separation pass on the light surface).
 # Each card keeps its color on every screen; the three lighter hues always carry labels or tooltips.
-OFFERS = [("GLD_GROC5", "Gold", "Gold: 5% Back on Groceries", "#2a78d6"),
-          ("CB_ALL3", "Cashback", "Cashback: 3% on Everything", "#eb6834"),
-          ("SIL_BT6", "Silver", "Silver: 0% Balance Transfer, 6 Months", "#1baf7a"),
-          ("PLT_BT12", "Platinum", "Platinum: 0% Balance Transfer, 12 Months", "#eda100"),
-          ("PLT_TE5", "Platinum", "Platinum: 5% Back on Travel and Entertainment", "#e87ba4")]
+# Card colors chosen by the author: Gold = burnt gold, Cashback = dark crimson, Silver = silver, Platinum = ice blue
+# (Platinum's travel offer a deeper steel blue). Validated: adjacent colorblind and normal-vision separation pass;
+# the lighter colors always carry visible labels.
+GOLD, CRIMSON, SILVER, ICE, STEEL = "#b8860b", "#8b0016", "#8e9196", "#7cc4e8", "#2f6f9f"
+OFFERS = [("GLD_GROC5", "Gold", "Gold: 5% Back on Groceries", GOLD),
+          ("CB_ALL3", "Cashback", "Cashback: 3% on Everything", CRIMSON),
+          ("SIL_BT6", "Silver", "Silver: 0% Balance Transfer, 6 Months", SILVER),
+          ("PLT_BT12", "Platinum", "Platinum: 0% Balance Transfer, 12 Months", ICE),
+          ("PLT_TE5", "Platinum", "Platinum: 5% Back on Travel and Entertainment", STEEL)]
 OFFER_LABEL = {c: l for c, _, l, _ in OFFERS}
 OFFER_SHORT = {"GLD_GROC5": "Gold: Groceries", "CB_ALL3": "Cashback: Everything", "SIL_BT6": "Silver: Transfer 6 Mo",
                "PLT_BT12": "Platinum: Transfer 12 Mo", "PLT_TE5": "Platinum: Travel"}
 OFFER_SCALE = alt.Scale(domain=[l for _, _, l, _ in OFFERS], range=[h for _, _, _, h in OFFERS])
-TIER_SCALE = alt.Scale(domain=TIERS, range=["#2a78d6", "#eb6834", "#1baf7a", "#eda100"])
+TIER_SCALE = alt.Scale(domain=TIERS, range=[GOLD, CRIMSON, SILVER, ICE])
 INK, INK2, GRID, BORDER = "#0b0b0b", "#52514e", "#e8e7e2", "#c9c8c1"
 FONT = "Source Sans Pro, Source Sans 3, Helvetica, Arial, sans-serif"   # Streamlit's own font, so charts match the page
 BASELINE, MARKER = 0.03, 0.05
@@ -171,7 +175,7 @@ if page == "New Cards by City":
         with box():
             header("New Cards by City")
             sel_c = alt.selection_point(fields=["city"], name="city_pick")
-            bars = alt.Chart(by_city).mark_bar(cornerRadiusEnd=4, height={"band": 0.72}, color="#2a78d6").encode(
+            bars = alt.Chart(by_city).mark_bar(cornerRadiusEnd=4, height={"band": 0.72}, color="#44505f").encode(
                 x=alt.X("new_cards:Q", title="New Cards", axis=alt.Axis(format=",d", tickCount=5)),
                 y=alt.Y("city:N", sort="-x", title=None, axis=alt.Axis(labelLimit=300)),
                 opacity=alt.condition(sel_c, alt.value(1), alt.value(0.35)),
@@ -214,20 +218,21 @@ if page == "New Cards by City":
     g["group"] = g.cohort_generation.map(GEN) + ": " + g.income_band.map(INCOME)
     with box():
         header(f"Who Took {tier_sel or 'the Cards'}: {city_sel or 'All Cities'}",
-               "Each cell: new cards · penetration rate; darker = more new cards. Groups are shown for reporting only; targeting never uses age, "
+               "Each cell: new cards · penetration rate; ice blue = fewest new cards, blood red = most. Groups are shown for reporting only; targeting never uses age, "
                "generation, marital status or gender.")
         # Heat map: generation x income class; color = new cards (one hue, light to dark), labels = new cards and rate.
         g["gen"] = g.cohort_generation.map(GEN)
         g["income"] = g.income_band.map(INCOME)
         g["cell"] = g.new_cards.map("{:,.0f}".format) + " · " + g.rate.map(pct)
-        dark = g.new_cards > g.new_cards.max() * 0.55 if len(g) else g.new_cards
+        dark = g.new_cards > g.new_cards.max() * 0.62 if len(g) else g.new_cards
         g["ink"] = ["#ffffff" if x else INK for x in dark]
         gen_order = [GEN[k] for k in ("gen_z", "millennial", "gen_x", "boomer", "silent")]
         inc_order = [INCOME[k] for k in ("low", "medium", "high", "ultra_high")]
         heat = alt.Chart(g).mark_rect(cornerRadius=4, stroke="#ffffff", strokeWidth=2).encode(
             x=alt.X("income:N", sort=inc_order, title=None, axis=alt.Axis(orient="top", labelAngle=0, labelFontSize=13, labelLimit=240)),
-            y=alt.Y("gen:N", sort=gen_order, title=None, axis=alt.Axis(labelFontSize=13)),
-            color=alt.Color("new_cards:Q", title="New Cards", scale=alt.Scale(range=["#e4eefa", "#0d3f7a"]),
+            y=alt.Y("gen:N", sort=gen_order, title=None, axis=alt.Axis(labelFontSize=13, labelLimit=240, labelPadding=10, minExtent=130)),
+            # temperature scale requested by the author: ice blue (fewest new cards) to blood red (most)
+            color=alt.Color("new_cards:Q", title="New Cards", scale=alt.Scale(range=["#cfe8f6", "#f3e3dc", "#8a0303"], interpolate="lab"),
                             legend=alt.Legend(orient="right", format=",d", gradientLength=220)),
             tooltip=[alt.Tooltip("gen:N", title="Generation"), alt.Tooltip("income:N", title="Income Class"),
                      alt.Tooltip("new_cards:Q", format=",", title="New Cards"),
@@ -236,7 +241,8 @@ if page == "New Cards by City":
         cell_txt = alt.Chart(g).mark_text(fontSize=13, fontWeight=600).encode(
             x=alt.X("income:N", sort=inc_order), y=alt.Y("gen:N", sort=gen_order), text="cell:N",
             color=alt.condition(alt.datum.ink == "#ffffff", alt.value("#ffffff"), alt.value(INK)))
-        st.altair_chart(styled((heat + cell_txt).properties(height=360)), width="stretch", key="group_chart")
+        st.altair_chart(styled((heat + cell_txt).properties(height=360, padding={"left": 12, "right": 8, "top": 6, "bottom": 6})),
+                        width="stretch", key="group_chart")
     with st.expander("Table View"):
         with box():
             t = g[["group", "qualified_targeted", "new_cards", "rate"]].sort_values("new_cards", ascending=False).copy()
@@ -383,7 +389,7 @@ else:
             with box():
                 header("Selection Rate vs the Most-Selected Age Group", "Below 0.8 is flagged for review; selection is not adjusted by age. "
                        "The model never uses age, but it can pick up age-linked patterns through other facts.")
-                air = alt.Chart(mix).mark_bar(cornerRadiusEnd=4, height={"band": 0.7}, color="#2a78d6").encode(
+                air = alt.Chart(mix).mark_bar(cornerRadiusEnd=4, height={"band": 0.7}, color="#44505f").encode(
                     x=alt.X("adverse_impact_ratio:Q", title="Adverse Impact Ratio", scale=alt.Scale(domain=[0, 1])),
                     y=alt.Y("Age Group:N", sort="-x", title=None),
                     tooltip=[alt.Tooltip("Age Group:N"), alt.Tooltip("adverse_impact_ratio:Q", format=".2f", title="Ratio"),
