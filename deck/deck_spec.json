@@ -1,0 +1,481 @@
+{
+  "title": "Strained Suburbs Choose Essentials: Card Adoption by Tier at Arkterus Bank (starter draft)",
+  "slides": [
+    {
+      "id": "s01-title",
+      "layout": "title_alt",
+      "title": "Strained suburbs choose essentials",
+      "subtitle": "Card adoption by tier at Arkterus Bank. A working prototype on synthetic data",
+      "notes": {
+        "purpose": "DRAFT, rewrite in your own words. Open with the insight the CDO cannot see today.",
+        "talk_track": "Middle and upper middle class households in our suburbs are spending more than they bring in, month after month, and they are choosing cards that help them pay for groceries and everyday bills, not travel. Today we cannot see that, because an outside vendor picks our card targets. This prototype shows how we see it ourselves, every morning.",
+        "evidence": [
+          "README.md results",
+          "evidence/10_eval_protocol.txt"
+        ],
+        "transition": "Let me start with how card targeting works today.",
+        "likely_question": "Is this real customer data? No. Everything is synthetic, shaped to match the bank's systems and scale."
+      }
+    },
+    {
+      "id": "s02-problem",
+      "layout": "content_basic",
+      "title": "We pay a vendor to choose our card targets, and we cannot see why",
+      "body": "An outside vendor picks who gets which card offer; its models are a black box\nThe data team spends about 7,500 hours a year preparing vendor input files (assumption)\nThe vendor fee is about $1.2M a year (assumption)\nThe CDO can report new cards by city, after the fact\nNobody can say which customers choose which card, or why",
+      "bullets": true,
+      "notes": {
+        "purpose": "DRAFT, rewrite in your own words. Make the CDO recognize their own bank.",
+        "talk_track": "New cards fund up to 35% of the $100 million expansion plan, but we do not choose our own targets. We send data to a vendor, get a list back, and learn the results by city weeks later. Our analysts spend most of their month feeding the vendor instead of understanding our customers.",
+        "evidence": [
+          "USE_CASE.md sections 2 and 6 (hours and fee are assumptions)"
+        ],
+        "transition": "Here is what we found when we looked at the customers ourselves.",
+        "likely_question": "Where do 7,500 hours come from? About 60% of a 6-person team; an estimate to confirm with the bank."
+      }
+    },
+    {
+      "id": "s03-insight",
+      "layout": "power_statement",
+      "title": "After 3 months of spending more than they earn, suburban middle class households take a grocery card at 2.2x the rate",
+      "notes": {
+        "purpose": "DRAFT, rewrite in your own words. The one number to remember.",
+        "talk_track": "In 2026, Millennial and Gen X households with medium and high incomes in Suburban, Urban/Suburban and Small City markets accepted our Gold groceries card at 7.1% after three months in a row of negative checking cash flow, against 3.2% when their cash flow was positive. Everyone else stays at about 3% whatever their cash flow.",
+        "evidence": [
+          "evidence/10_eval_protocol.txt (follow-up 2b: 16,032 and 130,068 offers)",
+          "EVAL_PROTOCOL.md: this pattern is planted in the synthetic data"
+        ],
+        "transition": "Here is how that builds month by month.",
+        "likely_question": "Did the model discover this? No. It is planted in the synthetic data; the prototype shows the platform carries a signal like this from raw files to the business."
+      }
+    },
+    {
+      "id": "s04-strain",
+      "layout": "content_basic",
+      "title": "Gold groceries acceptance rises with months of cash-flow strain",
+      "table": {
+        "data": [
+          [
+            "Months of negative cash flow",
+            "Suburban middle class 2022",
+            "2024",
+            "2026",
+            "Everyone else 2026"
+          ],
+          [
+            "0",
+            "3.2%",
+            "3.2%",
+            "3.2%",
+            "3.1%"
+          ],
+          [
+            "1",
+            "3.8%",
+            "4.2%",
+            "4.4%",
+            "3.0%"
+          ],
+          [
+            "2",
+            "4.6%",
+            "5.4%",
+            "6.1%",
+            "2.9%"
+          ],
+          [
+            "3",
+            "4.8%",
+            "6.1%",
+            "7.1%",
+            "3.3%"
+          ],
+          [
+            "4 or more",
+            "4.1%",
+            "4.5%",
+            "4.6%",
+            "2.9%"
+          ]
+        ],
+        "y": 1.35,
+        "width": 9.0,
+        "height": 3.8
+      },
+      "notes": {
+        "purpose": "DRAFT, rewrite in your own words. Show the pressure point and that it has grown since 2022.",
+        "talk_track": "Three months of strain is the pressure point. Acceptance climbs from one to three months, then eases as households find other ways to cope. And the three-month rate has grown since 2022, from 4.8% to 7.2% in 2025 and 7.1% in 2026. Recent movers, who bought or rented at today's prices, are higher still: 14.4% against 10.5% in the most affected groups.",
+        "evidence": [
+          "evidence/10_eval_protocol.txt (strain table)",
+          "evidence/02_pipeline.txt (recent movers)"
+        ],
+        "transition": "And what they choose tells us what the strain is about.",
+        "likely_question": "What is negative cash flow? Checking outflows above inflows in a month, from the bank's own deposit data, counted at the month before the offer."
+      }
+    },
+    {
+      "id": "s05-essentials",
+      "layout": "content_basic",
+      "title": "They choose essentials over travel",
+      "notes": {
+        "purpose": "DRAFT, rewrite in your own words. The behavioral story: essentials up, discretionary down.",
+        "talk_track": "The same households who take more grocery cards take fewer travel cards each year. That is what cost-of-living pressure looks like in card choice: help with the weekly shop and with balances, not rewards for trips.",
+        "evidence": [
+          "evidence/02_pipeline.txt (essentials versus discretionary, by offer and year)"
+        ],
+        "transition": "So how does the bank see this every morning instead of once a quarter?",
+        "likely_question": "Is the travel decline significant? About 2,500 to 4,100 offers a year in that cohort; the direction is consistent every year."
+      },
+      "table": {
+        "data": [
+          [
+            "Same households",
+            "Gold: 5% cashback on groceries",
+            "Platinum: 5% cashback on travel and entertainment"
+          ],
+          [
+            "2022",
+            "4.3%",
+            "3.0%"
+          ],
+          [
+            "2026",
+            "5.7%",
+            "2.1%"
+          ],
+          [
+            "Direction",
+            "Up every year; Silver balance transfers and Cashback also rise",
+            "Down; the same households, the same years"
+          ]
+        ],
+        "y": 1.35,
+        "width": 9.0,
+        "height": 2.8
+      }
+    },
+    {
+      "id": "s06-today-tomorrow",
+      "layout": "content_basic",
+      "title": "Today versus tomorrow",
+      "table": {
+        "data": [
+          [
+            "Area",
+            "Today",
+            "Tomorrow"
+          ],
+          [
+            "Who gets an offer",
+            "The vendor's list; models unseen",
+            "In-house scores per offer, with the top three reasons"
+          ],
+          [
+            "What the CDO reports",
+            "New cards by city, after the fact",
+            "Penetration by tier, cohort and cash-flow strain, every morning"
+          ],
+          [
+            "New questions",
+            "A request to the data team or the vendor",
+            "Ask Genie in plain English"
+          ],
+          [
+            "Campaign review",
+            "None before the list goes out",
+            "Reviewers accept or exclude targets, with an age-mix check"
+          ]
+        ],
+        "y": 1.35,
+        "width": 9.0,
+        "height": 3.8
+      },
+      "notes": {
+        "purpose": "DRAFT, rewrite in your own words. The change in one picture.",
+        "talk_track": "Four shifts: our own scores instead of a black box, a daily view instead of a quarterly one, answers in seconds instead of tickets, and a human review before any list goes out.",
+        "evidence": [
+          "USE_CASE.md section 5"
+        ],
+        "transition": "We built it end to end.",
+        "likely_question": "Does this replace the vendor on day one? No. Run both for one campaign cycle and compare."
+      }
+    },
+    {
+      "id": "s07-platform",
+      "layout": "content_basic",
+      "title": "One connected platform, six stages, one daily job",
+      "table": {
+        "data": [
+          [
+            "Stage",
+            "What it does for the bank",
+            "Proof"
+          ],
+          [
+            "Lakeflow",
+            "Lands customer, deposit and campaign files; dedupes and quarantines bad rows; counts months of strain",
+            "Strain counts match the source in every bucket (22.9M rows)"
+          ],
+          [
+            "Unity Catalog",
+            "Analysts see totals and masked identifiers; teams see only their regions",
+            "Tested with a non-admin identity"
+          ],
+          [
+            "ML and GenAI",
+            "Scores every qualified customer per offer, no protected attributes; plain-English reasons",
+            "1.85x the vendor-style list (2 of 4 tiers); judge 99%, 97.5%, 100%"
+          ],
+          [
+            "Lakebase",
+            "Serves the review app; stores every decision, secured by region",
+            "Other-region writes rejected"
+          ],
+          [
+            "Genie",
+            "CDO questions on penetration, cohorts and strain",
+            "11 of 11 benchmark questions"
+          ],
+          [
+            "Databricks App",
+            "New cards by city, growing cohorts, target review",
+            "Decisions flow back to Genie"
+          ]
+        ],
+        "y": 1.35,
+        "width": 9.0,
+        "height": 3.2
+      },
+      "notes": {
+        "purpose": "DRAFT, rewrite in your own words. One platform where each stage feeds the next.",
+        "talk_track": "Everything runs as one job of 12 tasks, about 20 minutes, after the nightly file drop. Each stage consumes the one before it, and what reviewers decide in the app comes back for the CDO to ask about.",
+        "evidence": [
+          "evidence/00_setup.txt",
+          "evidence/02_pipeline.txt",
+          "evidence/12_access_test.txt",
+          "evidence/06_lakebase.txt",
+          "evidence/07_genie.txt",
+          "evidence/09_review_loop.txt"
+        ],
+        "transition": "Let me show you a campaign reviewer's morning.",
+        "likely_question": "How long does a full run take? About 20 minutes for the daily job on serverless."
+      }
+    },
+    {
+      "id": "s08-demo",
+      "layout": "content_basic",
+      "title": "Demo: from a strained household to a reviewed offer",
+      "body": "New cards by city: penetration by tier; pick a city to see its cohorts\nGrowing cohorts: which groups grow above 10% a year\nTarget review: the next campaign's top targets, with the age-mix check\nOpen a target: score, top three reasons (including cash-flow strain) and the explanation\nAccept or exclude; ask Genie how reviewers decided\n[Insert app screenshots, synthetic customers]",
+      "bullets": true,
+      "notes": {
+        "purpose": "DRAFT, rewrite in your own words. Make it real in a few clicks. Replace the last line with screenshots.",
+        "talk_track": "I open the target review for the Triangle region and Gold. The top target's reasons include checking outflows exceeding inflows for three months in a row. I read the plain-English explanation, check the age mix, and accept. Then I ask Genie how reviewers have decided so far.",
+        "evidence": [
+          "evidence/08_app.txt",
+          "evidence/09_review_loop.txt",
+          "evidence/05_explanations.txt"
+        ],
+        "transition": "What is this worth?",
+        "likely_question": "Can a reviewer override the model? Yes; every target is accepted or excluded by a person, and that decision is stored."
+      }
+    },
+    {
+      "id": "s09-value",
+      "layout": "content_basic",
+      "title": "What better targeting is worth",
+      "table": {
+        "data": [
+          [
+            "Driver",
+            "Baseline",
+            "Change",
+            "Assumption",
+            "Illustrative value"
+          ],
+          [
+            "Card Product Penetration Rate",
+            "3.5% (131,335 / 3,700,826)",
+            "to about 4.2%",
+            "Targeting strained cohorts lifts Gold and Cashback acceptance 20% relative",
+            "about 17% more cards, same volume"
+          ],
+          [
+            "Card revenue to expansion",
+            "up to $35M",
+            "plus 17%",
+            "Revenue scales with new cards",
+            "about $6M a year"
+          ],
+          [
+            "Vendor fee",
+            "about $1.2M a year",
+            "retire after one parallel cycle",
+            "In-house beats the vendor",
+            "up to $1.2M a year"
+          ],
+          [
+            "Data team time",
+            "about 7,500 hours",
+            "down 70%",
+            "Pipeline replaces manual pulls",
+            "about 5,000 hours (capacity)"
+          ]
+        ],
+        "y": 1.35,
+        "width": 9.0,
+        "height": 3.8
+      },
+      "notes": {
+        "purpose": "DRAFT, rewrite in your own words. A number with its assumptions on the same slide.",
+        "talk_track": "Today 3.5% of qualified offers become cards. If targeting the strained cohorts lifts Gold and Cashback acceptance by a fifth, overall penetration goes to about 4.2%, about $6 million a year more toward the expansion plan. On synthetic data the model's top fifth converted at 2.13x a vendor-style list in Gold and 1.82x in Cashback, so 20% is a cautious assumption; we do not count Silver or Platinum, where the model did not beat the list. Every number here is labeled.",
+        "evidence": [
+          "USE_CASE.md section 6",
+          "evidence/02_pipeline.txt (3.5%)",
+          "evidence/10_eval_protocol.txt (Gold 2.13x, Cashback 1.82x)"
+        ],
+        "transition": "Why should you believe the targeting?",
+        "likely_question": "Is $6M a forecast? No. It is illustrative; the parallel campaign measures the real lift."
+      }
+    },
+    {
+      "id": "s10-proof",
+      "layout": "content_basic",
+      "title": "How we judged it: rules written down first, misses kept",
+      "table": {
+        "data": [
+          [
+            "Test",
+            "Bar",
+            "Result"
+          ],
+          [
+            "In-house targets vs a vendor-style list",
+            "1.2x, 3 of 4 tiers",
+            "Not met: 1.85x, 2 of 4 (Gold 2.13x, Cashback 1.82x)"
+          ],
+          [
+            "Suburban strain: 3 months vs 0 (2026)",
+            "1.5x",
+            "Met: 2.22x"
+          ],
+          [
+            "Cash-flow data improves the model",
+            "+0.01 AUC",
+            "Not met: +0.0060"
+          ],
+          [
+            "Public price data improves the model",
+            "+0.01 AUC",
+            "Not met: -0.0022"
+          ],
+          [
+            "Cohorts growing above 10% a year",
+            "200 offers per period",
+            "5 cohorts"
+          ],
+          [
+            "Cohorts accepting at 5% or more",
+            "200 offers",
+            "7, led by the planted Gold cohorts"
+          ],
+          [
+            "Explanations: grounded, no protected attributes, relevant",
+            "95% each",
+            "Met: 99%, 97.5%, 100%"
+          ]
+        ],
+        "y": 1.35,
+        "width": 9.0,
+        "height": 3.9
+      },
+      "notes": {
+        "purpose": "DRAFT, rewrite in your own words. Credibility: bars set in a written protocol, and the misses shown.",
+        "talk_track": "We wrote the tests down before the first run and kept every result. On the latest data the in-house targets beat a vendor-style list 1.85x overall and about 2x in Gold and Cashback, where the strain signal is, but not in Silver or Platinum, so that test is not met and we show it. The strain pattern clears its bar. Cash flow helps the model, but by less than our bar. The 5% marker picks out the cohorts accepting well above the 3% baseline, led by the planted suburban Gold cohorts.",
+        "evidence": [
+          "EVAL_PROTOCOL.md (current version at the top; dated notes)",
+          "evidence/10_eval_protocol.txt",
+          "evidence/11_genai_judge.txt"
+        ],
+        "transition": "The next question is always who can see what, and is it fair.",
+        "likely_question": "Why did the vendor test fail? Silver and Platinum have no cost-of-living signal in the data, and the new income ranges leave them small test sets. The earlier run, which passed in every tier, is kept."
+      }
+    },
+    {
+      "id": "s11-governance",
+      "layout": "content_basic",
+      "title": "Governed by role, and checked for fairness",
+      "table": {
+        "data": [
+          [
+            "Who",
+            "Sees",
+            "Cannot"
+          ],
+          [
+            "Data and analytics",
+            "Model inputs and the fairness monitor; identifiers masked",
+            "See names or contact details"
+          ],
+          [
+            "Campaign reviewer",
+            "Targets in their own regions, in the app",
+            "See or change other regions"
+          ],
+          [
+            "CDO",
+            "Totals only, in Genie and the app",
+            "See customer rows"
+          ],
+          [
+            "The model",
+            "Income, credit, cash flow, place, history",
+            "Age, generation, marital status or gender"
+          ]
+        ],
+        "y": 1.35,
+        "width": 9.0,
+        "height": 3.6
+      },
+      "notes": {
+        "purpose": "DRAFT, rewrite in your own words. Trust first, and name the fairness risk ourselves.",
+        "talk_track": "Access is enforced in Unity Catalog and again in Lakebase, and we proved it with an identity that is not an admin. The model never sees age, but the fairness monitor shows it still selects older customers far less often: Silent at 0.24 and Boomers at 0.28 of the most-selected group. That is because the strain pattern sits in younger households. We flag it on the review screen and would not launch without a fair lending review.",
+        "evidence": [
+          "evidence/03_governance.txt",
+          "evidence/12_access_test.txt",
+          "evidence/13_fairness.txt"
+        ],
+        "transition": "So what happens next?",
+        "likely_question": "Would you launch with that age skew? Not without a fair lending review; the review screen shows the age mix before any list goes out."
+      }
+    },
+    {
+      "id": "s12-path",
+      "layout": "content_basic",
+      "title": "Six months to a win, and what we need from you",
+      "body": "Months 1 to 2: connect the customer, deposit and campaign systems\nMonths 3 to 4: one campaign in parallel with the vendor; reviewers approve every list\nMonth 6: in-house targets convert better than the vendor's, and the strained cohorts are confirmed on real data\nIf not, we stop and keep the vendor\nThe ask: one campaign, data access, and a fair lending reviewer",
+      "bullets": true,
+      "notes": {
+        "purpose": "DRAFT, rewrite in your own words. Close on the decision, with the stop rule visible.",
+        "talk_track": "We start with one campaign run side by side with the vendor. In six months we either convert better and see the strained cohorts in real data, or we stop. What we need is the campaign, access to the three systems, and a fair lending reviewer at the table from day one.",
+        "evidence": [
+          "USE_CASE.md section 6 (6-month win and stop)",
+          "README.md limits"
+        ],
+        "transition": "Thank you. Questions?",
+        "likely_question": "What does it cost to run? Serverless throughout, one 20-minute daily job; confirm a cost estimate before quoting one."
+      }
+    },
+    {
+      "id": "s13-closing",
+      "layout": "closing",
+      "notes": {
+        "purpose": "DRAFT. Closing slide.",
+        "talk_track": "Thank you.",
+        "evidence": [
+          "None; closing slide"
+        ],
+        "transition": "Questions.",
+        "likely_question": "None expected."
+      }
+    }
+  ]
+}
