@@ -4,7 +4,7 @@
 ## App status
 {
   "name": "cards-campaigns",
-  "url": "https://cards-campaigns-7474657021109872.aws.databricksapps.com",
+  "url": "<app URL redacted>",
   "compute_status": {
     "message": "App compute is running.",
     "state": "ACTIVE"

@@ -27,5 +27,4 @@ variables:
 targets:
   febar:
     default: true
-    workspace:
-      host: https://fevm-febar-c360-bank.cloud.databricks.com
+    # workspace host comes from the CLI profile (--profile)
