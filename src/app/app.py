@@ -409,15 +409,17 @@ else:
                           ORDER BY t.rank_in_tier LIMIT 200""", (region, tier, offer))
     tg["decision"] = tg.decision.fillna("not reviewed").str.title()
     tg["score"] = pd.to_numeric(tg.score)
+    tg["likelihood"] = tg.score * 100   # the model's predicted probability of accepting this offer, in percent
     left, right = st.columns([3, 2], gap="medium")
     with left:
         with box():
             header(f"Top {len(tg)} Targets", "Click a row to open it.")
-            view = tg[["rank_in_tier", "city", "score", "decision", "reason_1"]].rename(
-                columns={"rank_in_tier": "Rank", "city": "City", "score": "Score", "decision": "Decision", "reason_1": "Top Reason"})
+            view = tg[["rank_in_tier", "city", "likelihood", "decision", "reason_1"]].rename(
+                columns={"rank_in_tier": "Rank", "city": "City", "likelihood": "Likelihood to Accept", "decision": "Decision", "reason_1": "Top Reason"})
             pick = st.dataframe(view, hide_index=True, width="stretch", height=560, on_select="rerun", selection_mode="single-row", key="rv_table",
-                                column_config={"Score": st.column_config.ProgressColumn("Score", format="%.3f", min_value=0,
-                                                                                         max_value=float(max(tg.score.max(), 0.01)))})
+                                column_config={"Likelihood to Accept": st.column_config.ProgressColumn(
+                                    "Likelihood to Accept", format="%.1f%%", min_value=0, max_value=float(max(tg.likelihood.max(), 1.0)),
+                                    help="The model's predicted probability that this customer accepts the offer")})
             rows = pick.selection.rows if pick else []
             by_label = {f"#{int(r.rank_in_tier)}  {r.target_id}": r.target_id for r in tg.itertuples()}
             chosen = st.selectbox("Or Find a Target by Rank or ID", ["(none)"] + list(by_label), key="rv_pick")
@@ -431,7 +433,7 @@ else:
                         f"<span class='pill'>Annual Fee ${int(r.annual_fee)}</span>", unsafe_allow_html=True)
             m1, m2 = st.columns(2)
             m1.metric("Rank in Tier", f"{int(r.rank_in_tier):,} of {int(r.tier_size):,}")
-            m2.metric("Acceptance Score", f"{float(r.score):.3f}")
+            m2.metric("Likelihood to Accept", f"{float(r.score):.1%}", help="The model's predicted probability that this customer accepts the offer")
             why = (r.explanation or "").replace("Why: ", "") or "No generated explanation; see the reasons below."
             st.markdown("**Why This Target**")
             st.markdown(f"<div class='why'>{why}</div>", unsafe_allow_html=True)

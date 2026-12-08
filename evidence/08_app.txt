@@ -1,5 +1,5 @@
 # Evidence 08: Databricks App cards-campaigns (Streamlit on Lakebase)
-# Captured 2026-12-08T23:06Z (run 7b, redesigned app: 3 screens, linked charts, target detail inside target review)
+# Captured 2026-12-08T23:08Z (run 7b, redesigned app: 3 screens, linked charts, target detail inside target review)
 
 ## App status
 {
@@ -45,7 +45,7 @@
  "detail_panel": {
   "target_id": "bc9f3404-5dd2-4466-848c-c795405954ff-GLD_GROC5",
   "reasons_listed": 3,
-  "history_rows": 13,
+  "history_rows": 14,
   "latest_decision": "exclude"
  },
  "exceptions": 0,
