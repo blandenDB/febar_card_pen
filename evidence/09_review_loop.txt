@@ -1,5 +1,5 @@
 # Evidence 09: review loop (app -> Lakebase -> Unity Catalog -> Genie), run 7b data
-# Captured 2026-12-08T23:08Z
+# Captured 2026-12-08T23:12Z
 
 ## 1. Decision recorded in the app (tools/test_app.py, detail page)
 null
@@ -26,16 +26,10 @@ FROM `c360_bank`.`cards`.`v_review_summary`
 WHERE `campaign_region` IS NOT NULL
   AND `tier` IS NOT NULL
   AND `decision` IS NOT NULL
-GROUP BY
-  `campaign_region`,
-  `tier`,
-  `decision`
-ORDER BY
-  `campaign_region`,
-  `tier`,
-  `decision`
+GROUP BY `campaign_region`, `tier`, `decision`
+ORDER BY `campaign_region`, `tier`, `decision`
 Genie answer:
-In the visible result, campaign reviewers chose **exclude** for **Triangle** region and **Gold** tier, with **7** reviews and the latest review timestamp of **2026-12-08 14:19:52 UTC**. Based on the single row returned, the only shown reviewer decision for next-campaign targeting is **exclude** for **Triangle / Gold**.
+Based on the visible result, in campaign region **Triangle** for tier **Gold**, reviewers chose **exclude** in **7** reviews, with the latest review recorded at **2026-12-08 14:19:52 UTC**. In the visible data, **exclude** is the only decision shown, so the next campaign target for **Triangle / Gold** was reviewed toward exclusion.
 Result:
 campaign_region | tier | decision | reviews | last_review_at
 Triangle | Gold | exclude | 7 | 2026-12-08T14:19:52.006Z

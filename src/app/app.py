@@ -6,6 +6,7 @@ the X-Forwarded-Email header that Databricks Apps sets; every query runs in a tr
 app.reviewer, so Postgres views and row-level security return only that reviewer's regions.
 All customer data is synthetic.
 """
+import json
 import os
 
 import altair as alt
@@ -269,7 +270,10 @@ elif page == "High-Acceptance Cohorts":
         st.info("No cohort accepts at 5% or more for this card.")
         st.stop()
     ca["cohort"] = ca.apply(cohort_name, axis=1)
+    ca["short"] = ca.cohort.str.rsplit(":", n=1).str[0]   # the bar color shows the card
     ca = ca.sort_values("acceptance_rate", ascending=False)
+    # one bar per cohort ID (Gold and Silver cohorts can share a short name); axis labels show the short name
+    label_expr = "{" + ", ".join(f"{json.dumps(i)}: {json.dumps(n)}" for i, n in zip(ca.cohort_id, ca.short)) + "}[datum.value]"
 
     with box():
         header("Cohorts Accepting at 5% or More", "Click a cohort to follow it below. Dashed lines: the 3% baseline and the 5% marker.")
@@ -277,7 +281,7 @@ elif page == "High-Acceptance Cohorts":
         hbar = alt.Chart(ca).mark_bar(cornerRadiusEnd=4, height={"band": 0.66}).encode(
             x=alt.X("acceptance_rate:Q", title="Qualified Acceptance, January 2022 to October 2026",
                     axis=alt.Axis(format="%", tickCount=6), scale=alt.Scale(domain=[0, max(0.07, ca.acceptance_rate.max() * 1.1)])),
-            y=alt.Y("cohort:N", sort="-x", title=None, axis=alt.Axis(labelLimit=700, labelFontSize=13)),
+            y=alt.Y("cohort_id:N", sort="-x", title=None, axis=alt.Axis(labelLimit=700, labelFontSize=13, labelExpr=label_expr)),
             color=alt.Color("tier:N", scale=TIER_SCALE, legend=None),
             opacity=alt.condition(sel_k, alt.value(1), alt.value(0.35)),
             tooltip=[alt.Tooltip("cohort:N", title="Cohort"), alt.Tooltip("acceptance_rate:Q", format=".2%", title="Acceptance"),
