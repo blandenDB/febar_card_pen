@@ -67,6 +67,30 @@ TBLPROPERTIES ('delta.enableChangeDataFeed' = 'true')
 AS SELECT concat_ws('|', generation, geo_designation, income_band, tier) AS cohort_id, *
    FROM c360_bank.cards.gold_cohort_growth;
 
+CREATE OR REPLACE TABLE c360_bank.cards.serving_cohort_acceptance
+COMMENT 'Totals only: cohort acceptance over the whole window with the 5% high-acceptance marker (from gold_cohort_acceptance), for the app'
+TBLPROPERTIES ('delta.enableChangeDataFeed' = 'true')
+AS SELECT concat_ws('|', generation, geo_designation, income_band, credit_tier, tier) AS cohort_id,
+          concat_ws('|', generation, geo_designation, income_band, credit_tier) AS group_id, *
+   FROM c360_bank.cards.gold_cohort_acceptance;
+
+CREATE OR REPLACE TABLE c360_bank.cards.serving_cohort_quarterly
+COMMENT 'Totals only: qualified offers and new cards by cohort group (generation x geo designation x income band x credit tier), card offer and calendar quarter, for the app'
+TBLPROPERTIES ('delta.enableChangeDataFeed' = 'true')
+AS WITH q AS (
+  SELECT c.generation, c.geo_designation, c.income_band, c.credit_tier, s.offer_code, s.card_product AS tier,
+         CAST(date_trunc('quarter', s.sent_month) AS DATE) AS quarter_start,
+         count(*) AS qualified_offers, count_if(s.accepted) AS new_cards
+  FROM c360_bank.cards.silver_solicitations s JOIN c360_bank.cards.silver_customers c ON c.customer_id = s.customer_id
+  WHERE s.qualified
+  GROUP BY ALL
+)
+SELECT concat_ws('|', q.generation, q.geo_designation, q.income_band, q.credit_tier, q.offer_code, CAST(q.quarter_start AS STRING)) AS cq_id,
+       concat_ws('|', q.generation, q.geo_designation, q.income_band, q.credit_tier) AS group_id,
+       q.*, concat(CAST(year(q.quarter_start) AS STRING), ' Q', CAST(quarter(q.quarter_start) AS STRING)) AS quarter_label,
+       o.offer_description
+FROM q LEFT JOIN (SELECT DISTINCT offer_code, offer_description FROM c360_bank.cards.silver_campaigns) o ON o.offer_code = q.offer_code;
+
 ALTER TABLE c360_bank.cards.serving_target_list SET TAGS ('cards_sensitivity' = 'serving_copy_owner_only');
 ALTER TABLE c360_bank.cards.serving_campaign_roster SET TAGS ('cards_sensitivity' = 'access_control');
 

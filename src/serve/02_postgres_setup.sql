@@ -28,6 +28,12 @@ SELECT s.* FROM cards.pg_city_summary s WHERE EXISTS (SELECT 1 FROM app.my_regio
 CREATE OR REPLACE VIEW app.cohort_growth WITH (security_barrier = true) AS
 SELECT g.* FROM cards.pg_cohort_growth_yearly g WHERE EXISTS (SELECT 1 FROM app.my_regions);
 
+CREATE OR REPLACE VIEW app.cohort_acceptance WITH (security_barrier = true) AS
+SELECT a.* FROM cards.pg_cohort_acceptance a WHERE EXISTS (SELECT 1 FROM app.my_regions);
+
+CREATE OR REPLACE VIEW app.cohort_quarterly WITH (security_barrier = true) AS
+SELECT q.* FROM cards.pg_cohort_quarterly q WHERE EXISTS (SELECT 1 FROM app.my_regions);
+
 CREATE TABLE IF NOT EXISTS app.target_reviews (
   review_id          uuid        PRIMARY KEY DEFAULT gen_random_uuid(),
   target_id          text        NOT NULL,

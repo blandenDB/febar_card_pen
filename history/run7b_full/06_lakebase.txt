@@ -1,23 +1,22 @@
-# Evidence 06: Lakebase serving (project cards-lakebase, database cards)
-# Job cards_daily run 745091513423377; captured 2026-12-08T20:07Z. refresh_synced_tables first drops the select-star summary views (app.city_summary, app.cohort_growth) so changed columns can sync; postgres_setup recreates them.
+# Evidence 06: Lakebase serving (project cards-lakebase, database cards), after the app redesign added pg_cohort_acceptance and pg_cohort_quarterly
+# Job cards_daily run 728362036854369; captured 2026-12-08T22:54Z. refresh_synced_tables drops the summary views first; postgres_setup recreates them.
 
 ## refresh_synced_tables
-{"step": "refresh_synced_tables", "status": "ok", "views_dropped": ["app.city_summary", "app.cohort_growth"], "tables": {"pg_target_list": {"update": "COMPLETED", "synced_table_state": "SYNCED_TABLE_ONLINE_NO_PENDING_UPDATE"}, "pg_campaign_roster": {"update": "COMPLETED", "synced_table_state": "SYNCED_TABLE_ONLINE_NO_PENDING_UPDATE"}, "pg_selection_mix": {"update": "COMPLETED", "synced_table_state": "SYNCED_TABLE_ONLINE_NO_PENDING_UPDATE"}, "pg_city_summary": {"update": "COMPLETED", "synced_table_state": "SYNCED_TABLE_ONLINE_NO_PENDING_UPDATE"}, "pg_cohort_growth_yearly": {"update": "COMPLETED", "synced_table_state": "SYNCED_TABLE_ONLINE_NO_PENDING_UPDATE"}}}
+{"step": "refresh_synced_tables", "status": "ok", "views_dropped": ["app.city_summary", "app.cohort_growth", "app.cohort_acceptance", "app.cohort_quarterly"], "tables": {"pg_target_list": {"update": "COMPLETED", "synced_table_state": "SYNCED_TABLE_ONLINE_NO_PENDING_UPDATE"}, "pg_campaign_roster": {"update": "COMPLETED", "synced_table_state": "SYNCED_TABLE_ONLINE_NO_PENDING_UPDATE"}, "pg_selection_mix": {"update": "COMPLETED", "synced_table_state": "SYNCED_TABLE_ONLINE_NO_PENDING_UPDATE"}, "pg_city_summary": {"update": "COMPLETED", "synced_table_state": "SYNCED_TABLE_ONLINE_NO_PENDING_UPDATE"}, "pg_cohort_growth_yearly": {"update": "COMPLETED", "synced_table_state": "SYNCED_TABLE_ONLINE_NO_PENDING_UPDATE"}, "pg_cohort_acceptance": {"update": "COMPLETED", "synced_table_state": "SYNCED_TABLE_ONLINE_NO_PENDING_UPDATE"}, "pg_cohort_quarterly": {"update": "COMPLETED", "synced_table_state": "SYNCED_TABLE_ONLINE_NO_PENDING_UPDATE"}}}
 
 ## postgres_setup
 {"task": "postgres_setup", "status": "ok", "app_role_granted": true, "checks": {"synced_targets_total": 56328, "synced_regions": "Charlotte,Coast,Mountains,SC Midlands and Upstate,Triad,Triangle", "roster_reviewer": {"targets": 45323, "regions": "Triad,Triangle", "city_summary_rows": 527177}, "not_in_roster": {"targets": 0, "regions": null, "city_summary_rows": 0}, "no_identity_set": {"targets": 0, "regions": null, "city_summary_rows": 0}, "synced_table_direct_access": "denied", "review_insert_own_region": "allowed", "review_insert_other_region": "rejected by row-level security"}}
 
-## reviews_back
-{"task": "reviews_to_uc", "status": "ok", "lakebase_rows": 7, "uc_rows_before": 7, "uc_rows_after": 7, "decisions": {"exclude": 7}}
-
 ## Serving copies in Unity Catalog (sources of the synced tables)
-t                        n     
------------------------  ------
-serving_target_list      56328 
-serving_campaign_roster  1     
-serving_selection_mix    113   
-serving_city_summary     527177
-serving_cohort_growth    222   
+t                          n     
+-------------------------  ------
+serving_target_list        56328 
+serving_campaign_roster    1     
+serving_selection_mix      113   
+serving_city_summary       527177
+serving_cohort_growth      222   
+serving_cohort_acceptance  501   
+serving_cohort_quarterly   10849 
 
 ## Target list by region and tier (what the campaign team reviews)
 campaign_region          card_product  targets  with_explanation

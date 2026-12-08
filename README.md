@@ -13,7 +13,7 @@ All customer data is synthetic. Public price data comes from BLS (CPI, South reg
 | ML and GenAI | One acceptance model per offer (MLflow, UC model `cards_acceptance_model`) against a vendor-style rule list; `ai_query` explanations; an LLM judge; a fairness monitor | `evidence/04`, `05`, `10`, `11`, `13` |
 | Lakebase | Serves the next campaign's targets and stores accept or exclude decisions (Postgres row-level security by region); decisions copied back to UC nightly | `evidence/06`, `09` |
 | Genie | CDO questions on penetration by city, tier and cohort, cash-flow strain, high-acceptance cohorts, prices and review outcomes; 11 benchmark questions | `evidence/07` |
-| App | Streamlit app `cards-campaigns`: new cards by city, growing cohorts, target review with an age-mix check, target detail | `evidence/08`, `09` |
+| App | Streamlit app `cards-campaigns`, three linked screens: new cards by city (click a city, then a card; customer-group heat map), high-acceptance cohorts (5% cohorts, then their acceptance by quarter and offer), and target review (click a target to see why it was chosen and accept or exclude it, with an age-mix check) | `evidence/08`, `09` |
 
 One job, `cards_daily`, runs all 12 tasks after the 12:01 am file drop (about 20 minutes, serverless; schedule 12:30 am America/New_York, paused outside evidence runs): `evidence/00_setup.txt`.
 

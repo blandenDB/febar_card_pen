@@ -13,7 +13,7 @@ from databricks.sdk import WorkspaceClient
 
 APP_GRANTS = """
 GRANT USAGE ON SCHEMA app TO {role};
-GRANT SELECT ON app.my_regions, app.targets, app.selection_mix, app.city_summary, app.cohort_growth, app.latest_reviews TO {role};
+GRANT SELECT ON app.my_regions, app.targets, app.selection_mix, app.city_summary, app.cohort_growth, app.cohort_acceptance, app.cohort_quarterly, app.latest_reviews TO {role};
 GRANT SELECT, INSERT ON app.target_reviews TO {role};
 """
 
