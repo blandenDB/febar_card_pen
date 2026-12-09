@@ -272,8 +272,9 @@ elif page == "High-Acceptance Cohorts":
     ca["cohort"] = ca.apply(cohort_name, axis=1)
     ca["short"] = ca.cohort.str.rsplit(":", n=1).str[0]   # the bar color shows the card
     ca = ca.sort_values("acceptance_rate", ascending=False)
-    # one bar per cohort ID (Gold and Silver cohorts can share a short name); axis labels show the short name
-    label_expr = "{" + ", ".join(f"{json.dumps(i)}: {json.dumps(n)}" for i, n in zip(ca.cohort_id, ca.short)) + "}[datum.value]"
+    # one bar per cohort (Gold and Silver cohorts can share a short name): repeat names get an invisible suffix
+    ca["label"] = ca.short + ca.groupby("short").cumcount().map(lambda k: "\u200b" * k)
+    label_w = int(min(520, max(260, 7.2 * ca.short.str.len().max())))   # pixels reserved for the names
 
     with box():
         header("Cohorts Accepting at 5% or More", "Click a cohort to follow it below. Dashed lines: the 3% baseline and the 5% marker.")
@@ -281,7 +282,7 @@ elif page == "High-Acceptance Cohorts":
         hbar = alt.Chart(ca).mark_bar(cornerRadiusEnd=4, height={"band": 0.66}).encode(
             x=alt.X("acceptance_rate:Q", title="Qualified Acceptance, January 2022 to October 2026",
                     axis=alt.Axis(format="%", tickCount=6), scale=alt.Scale(domain=[0, max(0.07, ca.acceptance_rate.max() * 1.1)])),
-            y=alt.Y("cohort_id:N", sort="-x", title=None, axis=alt.Axis(labelLimit=700, labelFontSize=13, labelExpr=label_expr)),
+            y=alt.Y("label:N", sort="-x", title=None, axis=alt.Axis(labelLimit=label_w, labelFontSize=13, minExtent=label_w, labelPadding=8)),
             color=alt.Color("tier:N", scale=TIER_SCALE, legend=None),
             opacity=alt.condition(sel_k, alt.value(1), alt.value(0.35)),
             tooltip=[alt.Tooltip("cohort:N", title="Cohort"), alt.Tooltip("acceptance_rate:Q", format=".2%", title="Acceptance"),
@@ -291,7 +292,7 @@ elif page == "High-Acceptance Cohorts":
         rule = alt.Chart(refs).mark_rule(strokeDash=[4, 4], color=INK2, strokeWidth=1).encode(x="x:Q")
         rule_t = alt.Chart(refs).mark_text(align="left", dx=4, dy=-6, fontSize=11, color=INK2, baseline="bottom").encode(
             x="x:Q", y=alt.value(0), text="label:N")
-        ev_k = st.altair_chart(styled((hbar + rule + rule_t).properties(height=max(320, 56 * len(ca)))), width="stretch",
+        ev_k = st.altair_chart(styled((hbar + rule + rule_t).properties(height=max(320, 56 * len(ca)), padding={"left": 12, "right": 16, "top": 8, "bottom": 4})), width="stretch",
                                on_select="rerun", key=f"cohort_chart_{card}_{offer}")
         cohort_sel = picked(ev_k, "cohort_pick", "cohort_id")
     row = ca[ca.cohort_id == cohort_sel].iloc[0] if cohort_sel in set(ca.cohort_id) else ca.sort_values("qualified_offers", ascending=False).iloc[0]
