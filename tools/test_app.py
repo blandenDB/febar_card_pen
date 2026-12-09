@@ -29,7 +29,6 @@ at.selectbox(key="hc_card").select("Gold").run()
 assert not at.exception, at.exception
 out["cohorts_page"]["gold_filter_ok"] = len(at.get("vega_lite_chart")) >= 2 and "Platinum: 5%" not in " ".join(at.selectbox(key="hc_offer").options)
 at.radio(key="page").set_value("Target Review").run()
-at.selectbox(key="rv_region").select("Triangle").run()
 at.selectbox(key="rv_tier").select("Gold").run()
 assert not at.exception, at.exception
 mix = table_with(at, "Age Group")

@@ -37,18 +37,18 @@ AS SELECT reviewer_principal, regions FROM c360_bank.cards.cards_campaign_roster
 -- Age-group mix of the selected targets versus the qualified pool, per region and tier (totals only),
 -- so reviewers see the fairness monitor's age skew before approving a list.
 CREATE OR REPLACE TABLE c360_bank.cards.serving_selection_mix
-COMMENT 'Totals only: share of selected (top 20%) targets and of all qualified customers by age group, per campaign region and tier'
+COMMENT 'Totals only: share of selected (top 20%) targets and of all qualified customers by age group, per campaign region, city and tier (the app sums cities for an all-cities view; campaign_region drives row-level security)'
 TBLPROPERTIES ('delta.enableChangeDataFeed' = 'true')
 AS WITH j AS (
-  SELECT s.campaign_region, s.card_product, f.generation, s.top20
+  SELECT s.campaign_region, f.city, s.card_product, f.generation, s.top20
   FROM c360_bank.cards.gold_target_scores s JOIN c360_bank.cards.gold_next_campaign_features f ON f.target_id = s.target_id
 ),
-g AS (SELECT campaign_region, card_product, generation, count(*) AS qualified, count_if(top20) AS selected FROM j GROUP BY ALL)
-SELECT concat(campaign_region, '|', card_product, '|', generation) AS mix_id, campaign_region, card_product, generation AS age_group,
+g AS (SELECT campaign_region, city, card_product, generation, count(*) AS qualified, count_if(top20) AS selected FROM j GROUP BY ALL)
+SELECT concat_ws('|', campaign_region, city, card_product, generation) AS mix_id, campaign_region, city, card_product, generation AS age_group,
        qualified, selected,
-       qualified / sum(qualified) OVER (PARTITION BY campaign_region, card_product) AS share_of_qualified,
-       selected / nullif(sum(selected) OVER (PARTITION BY campaign_region, card_product), 0) AS share_of_selected,
-       (selected / qualified) / nullif(max(selected / qualified) OVER (PARTITION BY campaign_region, card_product), 0) AS adverse_impact_ratio
+       qualified / sum(qualified) OVER (PARTITION BY campaign_region, city, card_product) AS share_of_qualified,
+       selected / nullif(sum(selected) OVER (PARTITION BY campaign_region, city, card_product), 0) AS share_of_selected,
+       (selected / qualified) / nullif(max(selected / qualified) OVER (PARTITION BY campaign_region, city, card_product), 0) AS adverse_impact_ratio
 FROM g;
 
 CREATE OR REPLACE TABLE c360_bank.cards.serving_city_summary

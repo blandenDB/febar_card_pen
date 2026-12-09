@@ -197,10 +197,11 @@ if not reviewer:
     st.error("No signed-in user was forwarded to the app. Open it from the Databricks Apps URL.")
     st.stop()
 
-regions = run(reviewer, "SELECT region FROM app.my_regions ORDER BY region")["region"].tolist()
+regions = run(reviewer, "SELECT region FROM app.my_regions ORDER BY region")["region"].tolist()   # access boundary (row-level security)
+cities = run(reviewer, "SELECT DISTINCT city FROM app.targets ORDER BY city")["city"].tolist() if regions else []
 st.markdown(f"""<div class='topbar'><div class='brand'><span class='dot'></span><div>Arkterus Bank · Card Campaigns
 <small>Synthetic customers · new cards, high-acceptance cohorts and the next campaign's targets</small></div></div>
-<div class='who'>{html.escape(reviewer)}<br>{''.join(f"<span class='chip'>{html.escape(r)}</span>" for r in regions) or "<span class='chip'>No regions</span>"}</div></div>""",
+<div class='who'>{html.escape(reviewer)}<br>{''.join(f"<span class='chip'>{html.escape(c)}</span>" for c in cities) or "<span class='chip'>No cities</span>"}</div></div>""",
             unsafe_allow_html=True)
 if not regions:
     st.info("You are not on the campaign team roster. Ask your data owner to add you (cards_campaign_roster).")
@@ -446,30 +447,39 @@ elif page == "High-Acceptance Cohorts":
 
 # ---------------------------------------------------------------------------------------------------
 else:
-    page_title("Next Campaign: Review Targets", "The model's top-ranked customers for the November 2026 campaign in your regions. "
+    page_title("Next Campaign: Review Targets", "The model's top-ranked customers for the November 2026 campaign in your cities. "
                "Click a target to see why it was chosen, then accept or exclude it; decisions reach the Lakehouse nightly and show up in Genie.")
     c1, c2, c3, _ = st.columns([1, 1, 1.6, 0.6])
-    region = c1.selectbox("Region", regions, key="rv_region")
+    city = c1.selectbox("City", ["All Cities"] + cities, key="rv_city")
     tier = c2.selectbox("Card", TIERS, key="rv_tier")
-    offers = run(reviewer, "SELECT DISTINCT offer_code, offer_description FROM app.targets WHERE campaign_region = %s AND card_product = %s ORDER BY offer_code", (region, tier))
+    one_city = city != "All Cities"
+    offers = run(reviewer, "SELECT DISTINCT offer_code, offer_description FROM app.targets WHERE card_product = %s"
+                 + (" AND city = %s" if one_city else "") + " ORDER BY offer_code", (tier, city) if one_city else (tier,))
     if offers.empty:
-        st.info("No targets for this region and card.")
+        st.info("No targets for this city and card.")
         st.stop()
     offer_by_label = {OFFER_LABEL.get(c, d): c for c, d in zip(offers.offer_code, offers.offer_description)}
     offer = offer_by_label[c3.selectbox("Offer", list(offer_by_label), key="rv_offer")]
 
     tg = run(reviewer, """SELECT t.target_id, t.city, t.rank_in_tier, t.score, t.explanation, t.reason_1, r.decision
                           FROM app.targets t LEFT JOIN app.latest_reviews r ON r.target_id = t.target_id
-                          WHERE t.campaign_region = %s AND t.card_product = %s AND t.offer_code = %s
-                          ORDER BY t.rank_in_tier LIMIT 200""", (region, tier, offer))
+                          WHERE t.card_product = %s AND t.offer_code = %s""" + (" AND t.city = %s" if one_city else "") + """
+                          ORDER BY t.rank_in_tier LIMIT 200""", (tier, offer, city) if one_city else (tier, offer))
     tg["decision"] = tg.decision.fillna("not reviewed").str.title()
     tg["score"] = pd.to_numeric(tg.score)
     tg["likelihood"] = tg.score * 100   # the model's predicted probability of accepting this offer, in percent
-    mix = run(reviewer, "SELECT age_group, qualified, selected, share_of_qualified, share_of_selected, adverse_impact_ratio FROM app.selection_mix WHERE campaign_region = %s AND card_product = %s", (region, tier))
-    mix = nums(mix, ["qualified", "selected", "share_of_qualified", "share_of_selected", "adverse_impact_ratio"]) if not mix.empty else mix
+    # age mix for the city (or all your cities): sum the per-city counts, then shares and the ratio to the most-selected group
+    mix = run(reviewer, "SELECT age_group, SUM(qualified) AS qualified, SUM(selected) AS selected FROM app.selection_mix WHERE card_product = %s"
+              + (" AND city = %s" if one_city else "") + " GROUP BY age_group", (tier, city) if one_city else (tier,))
+    if not mix.empty:
+        mix = nums(mix, ["qualified", "selected"])
+        mix["share_of_qualified"] = mix.qualified / mix.qualified.sum()
+        mix["share_of_selected"] = mix.selected / max(mix.selected.sum(), 1)
+        sel_rate = mix.selected / mix.qualified.where(mix.qualified > 0)
+        mix["adverse_impact_ratio"] = (sel_rate / sel_rate.max()).fillna(0) if sel_rate.max() > 0 else 0.0
     flagged = mix[mix.adverse_impact_ratio < 0.8].age_group.map(GEN).tolist() if not mix.empty else []
     reviewed = int((tg.decision != "Not Reviewed").sum())
-    kpis([("Targets", f"{len(tg):,}", f"top ranked for {tier} in {html.escape(region)}", TIER_COLOR[tier]),
+    kpis([("Targets", f"{len(tg):,}", f"top ranked for {tier} in {html.escape(city if one_city else 'all your cities')}", TIER_COLOR[tier]),
           ("Avg Likelihood to Accept", f"{tg.score.mean():.1%}", f"<span class='up'>{tg.score.mean() / BASELINE:.1f}×</span> the 3% baseline", CORAL),
           ("Reviewed", f"{reviewed:,}", f"{len(tg) - reviewed:,} still to review", SLATE),
           ("Fairness Check", f"{len(flagged)} flagged", ", ".join(flagged) + " below 0.8" if flagged else "no age group below 0.8", "#B42318" if flagged else "#00875A")])
@@ -546,7 +556,7 @@ else:
                 if accept or exclude:
                     decision = "accept" if accept else "exclude"
                     run(reviewer, "INSERT INTO app.target_reviews (target_id, campaign_region, card_product, offer_code, decision, reason) VALUES (%s, %s, %s, %s, %s, %s)",
-                        (tid, region, tier, offer, decision, reason or None), write=True)
+                        (tid, r.campaign_region, tier, offer, decision, reason or None), write=True)   # the target's own region (row-level security)
                     st.success(f"Recorded: {decision}. Decisions are copied to the Lakehouse nightly.")
             hist = run(reviewer, "SELECT decision, reason, created_at FROM app.target_reviews WHERE target_id = %s ORDER BY created_at DESC", (tid,))
             st.markdown("<div class='ctitle' style='margin-top:6px'>Review History</div>", unsafe_allow_html=True)
