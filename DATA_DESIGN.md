@@ -48,7 +48,7 @@ Columns generated per solicitation: date sent, card, offer, accepted or declined
 ## 5. Acceptance patterns
 
 - **Baseline:** about 3% overall. Platinum offers 3% to 4%; Silver, Gold and Cashback 2.5% to 3.5%.
-- **Cost-of-living cohort (the one planted pattern):** Millennials and Gen X, medium and high income, Prime and Near Prime, outside Urban Core, on offers they qualify for. Each group gets a share of the lift above the 3% baseline:
+- **Cost-of-living cohort (the one designed scenario):** Millennials and Gen X, medium and high income, Prime and Near Prime, outside Urban Core, on offers they qualify for. Each group gets a share of the lift above the 3% baseline:
 
 | Group | Share | Geography | Share |
 |---|---|---|---|
@@ -71,7 +71,7 @@ The curves are defined from a 2021 starting point (1 month 4%, 2 months 5%, 3 mo
 
 - **Recent movers:** the rate is multiplied by 1.3 for customers in their home 0 years, falling evenly to 1.2 at the year's top residency (2022: 0 to 2 years; 2023: 0 to 3; ... 2026: 0 to 6), so recent movers with 3 months of strain reach about 18% in 2026. No rate exceeds 18%.
 - **Essentials versus discretionary:** in the same cohort, Cashback (all purchases) gets a third of the Gold lift and Silver balance transfer half; Platinum travel and entertainment falls from 2.7% (2022) to 1.5% (2026). Near Prime customers qualify only for Silver and Cashback, so their strain shows there.
-- No planted pattern uses marital status (fair lending review). Generation is used to shape the synthetic data only; the model never sees it.
+- No designed scenario uses marital status (fair lending review). Generation is used to shape the synthetic data only; the model never sees it.
 
 ## 6. Public macro data
 

@@ -50,7 +50,7 @@ Every stage reads the previous one: the app needs the synced table, which needs 
 - **For the CDO:** replaces the manual pulls and checks before every vendor file; each morning's data is ready and trusted.
 - **In:** raw files in `/Volumes/c360_bank/cards/raw/`. **Out:** bronze, silver and gold tables above.
 - **Features:** Lakeflow Spark Declarative Pipelines in SQL (serverless), Auto Loader `read_files`, expectations (drop to quarantine, warn, fail), materialized views, pipeline event log.
-- **Verify:** row counts per layer reconcile with the generator's counts; quarantine counts match the planted issues; duplicates from the resent file removed; event log expectation metrics. **Evidence:** `evidence/01_data_generation.txt`, `evidence/02_pipeline.txt`.
+- **Verify:** row counts per layer reconcile with the generator's counts; quarantine counts match the built-in data issues; duplicates from the resent file removed; event log expectation metrics. **Evidence:** `evidence/01_data_generation.txt`, `evidence/02_pipeline.txt`.
 
 ### Unity Catalog (governance and fair lending)
 - **For the CDO:** each persona sees only what it should; protected attributes are kept out of targeting, and that is provable.

@@ -42,10 +42,10 @@
         "talk_track": "In 2026, Millennial and Gen X households with medium and high incomes in Suburban, Urban/Suburban and Small City markets accepted our Gold groceries card at 7.1% after three months in a row of negative checking cash flow, against 3.2% when their cash flow was positive. Everyone else stays at about 3% whatever their cash flow.",
         "evidence": [
           "evidence/10_eval_protocol.txt (follow-up 2b: 16,032 and 130,068 offers)",
-          "EVAL_PROTOCOL.md: this pattern is planted in the synthetic data"
+          "EVAL_PROTOCOL.md: this scenario is designed into the synthetic data"
         ],
         "transition": "Here is how that builds month by month.",
-        "likely_question": "Did the model discover this? No. It is planted in the synthetic data; the prototype shows the platform carries a signal like this from raw files to the business."
+        "likely_question": "Did the model discover this? No. It is designed into the synthetic data; the prototype shows the platform carries a signal like this from raw files to the business."
       }
     },
     {
@@ -375,7 +375,7 @@
           [
             "Cohorts accepting at 5% or more",
             "200 offers",
-            "7, led by the planted Gold cohorts"
+            "7, led by the designed Gold cohorts"
           ],
           [
             "Explanations: grounded, no protected attributes, relevant",
@@ -389,7 +389,7 @@
       },
       "notes": {
         "purpose": "DRAFT, rewrite in your own words. Credibility: bars set in a written protocol, and the misses shown.",
-        "talk_track": "We wrote the tests down before the first run and kept every result. On the latest data the in-house targets beat a vendor-style list 1.85x overall and about 2x in Gold and Cashback, where the strain signal is, but not in Silver or Platinum, so that test is not met and we show it. The strain pattern clears its bar. Cash flow helps the model, but by less than our bar. The 5% marker picks out the cohorts accepting well above the 3% baseline, led by the planted suburban Gold cohorts.",
+        "talk_track": "We wrote the tests down before the first run and kept every result. On the latest data the in-house targets beat a vendor-style list 1.85x overall and about 2x in Gold and Cashback, where the strain signal is, but not in Silver or Platinum, so that test is not met and we show it. The strain pattern clears its bar. Cash flow helps the model, but by less than our bar. The 5% marker picks out the cohorts accepting well above the 3% baseline, led by the designed suburban Gold cohorts.",
         "evidence": [
           "EVAL_PROTOCOL.md (current version at the top; dated notes)",
           "evidence/10_eval_protocol.txt",

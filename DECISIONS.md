@@ -109,7 +109,7 @@
 - **Why:** [REWRITE IN YOUR WORDS] Real public data makes the cost-of-living link credible; city differences come from the house price index because federal price indexes are not published for these metros.
 
 ### Data quality
-- **Decision:** quarantine unmatched crm keys, unknown card or offer codes, solicitation dates outside the window and credit scores outside 300 to 850; warn on employed customers with income under $10,000 and on missing payments outside Chapel Hill; fail the update on an empty file, a changed layout or more than 5% unmatched crm keys; drop duplicates from resent files. Planted issues: a resent crm file, about 1% unmatched crm keys, a few impossible credit scores, one late file.
+- **Decision:** quarantine unmatched crm keys, unknown card or offer codes, solicitation dates outside the window and credit scores outside 300 to 850; warn on employed customers with income under $10,000 and on missing payments outside Chapel Hill; fail the update on an empty file, a changed layout or more than 5% unmatched crm keys; drop duplicates from resent files. Built-in data issues: a resent crm file, about 1% unmatched crm keys, a few impossible credit scores, one late file.
 - **Alternative:** warn on everything.
 - **Why:** [REWRITE IN YOUR WORDS]
 

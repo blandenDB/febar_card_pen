@@ -23,18 +23,20 @@ One job, `cards_daily`, runs all 12 tasks after the 12:01 am file drop (about 20
 
 ## Results (run 7b, the current design)
 
-Run 7b: 381,012 synthetic customers; offers January 2022 to October 2026, one per calendar-quarter drive until a card is accepted; card income ranges (Silver $40,000 to $60,000; Gold credit score 650+, $50,000 to $750,000; Platinum $150,000+; Cashback $50,000 to $79,999); baseline acceptance about 3%; one planted cost-of-living pattern (`DATA_DESIGN.md`). Trained on 2022 to 2025; tested on January to October 2026 for customers the model never saw.
+Run 7b: 381,012 synthetic customers; offers January 2022 to October 2026, one per calendar-quarter drive until a card is accepted; card income ranges (Silver $40,000 to $60,000; Gold credit score 650+, $50,000 to $750,000; Platinum $150,000+; Cashback $50,000 to $79,999); baseline acceptance about 3%; one designed cost-of-living scenario (`DATA_DESIGN.md`). Trained on 2022 to 2025; tested on January to October 2026 for customers the model never saw.
+
+The cost-of-living scenario is designed into the synthetic data on purpose: a known signal lets us test that the platform carries it end to end, from raw files through the governed tables and the model to a reviewed offer. It is a test of the platform, not a discovery about real customers.
 
 | Question (bar) | Run 7b | Earlier runs | Verdict |
 |---|---|---|---|
-| Do in-house targets beat a vendor-style list? (1.2x, 3 of 4 tiers) | 1.85x pooled; Gold 2.13x, Cashback 1.82x, Silver 0.92x, Platinum 0.80x | Met in runs 1 to 7 (run 7: 1.60x, 4 of 4) | Not met: Silver and Platinum carry no planted signal and are small test sets |
+| Do in-house targets beat a vendor-style list? (1.2x, 3 of 4 tiers) | 1.85x pooled; Gold 2.13x, Cashback 1.82x, Silver 0.92x, Platinum 0.80x | Met in runs 1 to 7 (run 7: 1.60x, 4 of 4) | Not met: Silver and Platinum carry no designed signal and are small test sets |
 | Does public price data improve targeting? (+0.01 AUC) | -0.0022 | Met in 2 of 8 runs | Not met |
 | Follow-up, added after the run 7 result: does cash-flow strain improve targeting? (+0.01 AUC) | +0.0060 | Run 7: +0.0068 | Not met (positive) |
-| Follow-up, added after the run 7 result: suburban middle class Gold groceries acceptance, 3 vs 0 months of negative checking net flow, 2026 (1.5x) | 2.22x (7.1% vs 3.2%) | Run 7: 2.45x | Met; the pattern is planted, so this shows it reaches the governed tables |
+| Follow-up, added after the run 7 result: suburban middle class Gold groceries acceptance, 3 vs 0 months of negative checking net flow, 2026 (1.5x) | 2.22x (7.1% vs 3.2%) | Run 7: 2.45x | Met; the scenario is designed into the data, so this shows the platform carries it through to the governed tables |
 | Cohorts growing above 10% a year, 2025 vs 2024 and Jan-Oct 2026 vs 2025 (200 offers per period) | 5 of 118 | Run 7: 13 | Met for 5 (a 5% growth bar was set after a result and withdrawn) |
-| High-acceptance marker: cohorts (generation x geo x income x credit tier x card) at 5% or more, 2022 to Oct 2026 (200 offers; reported) | 7 of 334, led by Millennial, medium income, Prime Gold in Suburban, Urban/Suburban and Small City (5.5% to 5.7%) | Run 7b only | The planted cohort appears |
+| High-acceptance marker: cohorts (generation x geo x income x credit tier x card) at 5% or more, 2022 to Oct 2026 (200 offers; reported) | 7 of 334, led by Millennial, medium income, Prime Gold in Suburban, Urban/Suburban and Small City (5.5% to 5.7%) | Run 7b only | The designed cohort appears |
 | Explanations grounded, free of protected attributes, relevant (95% each) | 99%, 97.5%, 100% | Met since the fourth judge run | Met |
-| Fairness monitor (adverse impact ratio, flag below 0.8) | Silent 0.24, Boomers 0.28, Gen X 0.76 | Age skew in every run | Flagged on the review screen; the planted pattern is age-defined and the model reaches it through cash flow, income and place |
+| Fairness monitor (adverse impact ratio, flag below 0.8) | Silent 0.24, Boomers 0.28, Gen X 0.76 | Age skew in every run | Flagged on the review screen; the designed scenario is age-defined and the model reaches it through cash flow, income and place |
 
 ## Key decisions (details in `DECISIONS.md`)
 
@@ -48,7 +50,7 @@ Run 7b: 381,012 synthetic customers; offers January 2022 to October 2026, one pe
 
 ## Data
 
-`DATA_DESIGN.md`: an authored synthetic profile and monthly deposit history (381,012 customers in North Carolina and South Carolina, January 2021 to October 2026), the card rules, the planted cash-flow strain pattern and the data problems the pipeline must handle.
+`DATA_DESIGN.md`: an authored synthetic profile and monthly deposit history (381,012 customers in North Carolina and South Carolina, January 2021 to October 2026), the card rules, the designed cash-flow strain scenario and the data problems the pipeline must handle.
 
 ## How to run
 
@@ -67,7 +69,7 @@ The generator reads the authored synthetic profile and monthly history (parquet)
 
 ## Limits
 
-[YOUR WORDS] What this prototype does not prove. (Draft: synthetic data with planted patterns, so the results show the platform can carry such a pattern from raw files to a reviewed offer, not that it exists in a real bank; the model did not beat the vendor-style list in Silver or Platinum; public price indexes are regional; no credit decisioning, pricing or real campaign sending; no comparison with a real vendor's list.)
+[YOUR WORDS] What this prototype does not prove. (Draft: synthetic data with designed scenarios, so the results show the platform can carry such a pattern from raw files to a reviewed offer, not that it exists in a real bank; the model did not beat the vendor-style list in Silver or Platinum; public price indexes are regional; no credit decisioning, pricing or real campaign sending; no comparison with a real vendor's list.)
 
 ## Repository
 
