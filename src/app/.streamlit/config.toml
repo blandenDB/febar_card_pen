@@ -1,0 +1,15 @@
+# Theme for the campaign app: matches the Databricks deck (slate, coral, warm off-white).
+[theme]
+base = "light"
+primaryColor = "#FF5F46"
+backgroundColor = "#F4F2EE"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#1B3139"
+font = "sans serif"
+
+[client]
+toolbarMode = "minimal"
+showSidebarNavigation = false
+
+[server]
+headless = true
